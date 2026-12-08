@@ -15,7 +15,8 @@ Maintain a source-backed landscape of observability protocols and systems releva
 7. Never expose prompts, customer data, credentials, private topology, or other sensitive material.
 8. Never merge, enable auto-merge, force-push, rewrite history, change visibility, or change branch protection.
 9. Automated updates must use a new `agent/weekly-scan-YYYY-MM-DD` branch and a **draft** pull request.
-10. If no material update is found, make no repository changes.
+10. If no material update is found, make no catalogue, landscape, changelog, or main-branch changes and open no PR. The owner-authorised audit-only branch write in rule 11 is the sole exception.
+11. Every scan must persist a report on the dedicated `agent/scan-reports` branch; never merge that branch. Write only unique files under `reports/weekly/` and never include sensitive data. This exception is for audit reporting only; all factual changes still require a scoped draft PR.
 
 ## Files that must remain consistent
 
@@ -34,7 +35,7 @@ When a factual conclusion changes, update every affected representation in the s
 3. Search authoritative standards and project sources for genuinely new work that fills a documented gap.
 4. Classify every candidate as material or non-material using the methodology.
 5. Verify the authoritative source, current status, version/revision, and publication date.
-6. If nothing material changed, stop and report a concise no-change result.
+6. If nothing material changed, finalise the durable audit report and report a concise no-change result. If coverage is incomplete, label it incomplete, not no-change.
 7. If material changes exist, create one scoped branch and update the catalogue, watchlist, human document, and changelog as required.
 8. Open a draft pull request explaining the evidence, relevance, old/new status, uncertainty, and validation result.
 9. Leave the pull request for human review.
