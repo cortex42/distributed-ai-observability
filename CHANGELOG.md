@@ -4,6 +4,11 @@ Material changes to the landscape and catalogue are recorded here. Routine scans
 
 ## Unreleased
 
+- Manual catch-up scan on 8 December 2026: recorded OpenTelemetry GenAI v0.1.0 (first standalone release, still Development), vLLM v0.34.0/v0.35.0 and llm-d v1.1.0 (experimental multi-cluster routing and Alpha EPP peer-state mechanisms).
+- Added six missing implementation/API/semantic-convention entries: SGLang, Kubernetes Gateway API Inference Extension, NVIDIA Dynamo, NIXL, LMCache and OpenInference. Synchronized the existing ntop note into three catalogue entries for nProbe, ntopng and nDPI.
+- Added 15 monitoring sources, with explicit version, optional feature, local-scope, correlation, privacy and interoperability caveats. Full watchlist review remains incomplete; unverified IETF revision leads are not promoted to factual catalogue updates. FOX remains unchanged.
+- Proposed a durable, report-only scan branch and explicit completeness reporting, without permitting catalogue changes outside a human-reviewed draft PR.
+
 - Added llm-d v1.0.0 as implementation evidence for metric-, KV-cache-, and latency-aware inference placement, including Router/EPP endpoint selection, predicted TTFT/TPOT feedback, SLO signals, Prometheus/Grafana metrics, and OpenTelemetry tracing.
 - Added four llm-d authoritative watch sources and documented the remaining boundary: its observability/control loop is local to an inference environment and does not solve cross-provider correlation, network-path attribution, disclosure policy, or portable state semantics.
 - Expanded the weekly research prompt with an explicit landscape-discovery pass for established but untracked implementations, so a no-change result requires checking for missing systems as well as changes to known sources.

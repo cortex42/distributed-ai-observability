@@ -36,6 +36,16 @@ On every run, search authoritative project/standards sources across these catego
 
 Before returning a no-change result, compare discovered candidates against `catalog/protocols.json` and explain that this untracked-project discovery pass was performed. Prefer mature or deployed implementations when they expose a new signal, feedback loop, placement input, correlation mechanism, or evidence source relevant to the landscape. Do not add products merely because they are popular; apply the same materiality and primary-source rules as for standards work.
 
+## Durable audit reporting (every run)
+
+The repository owner authorises one exception to the no-change/no-write rule: write the scan audit trail on branch `agent/scan-reports`, never on main. If absent, create it from current main once. Never merge it or open a report-only PR.
+
+- Before research, create a unique `reports/weekly/YYYY-MM-DD-HHMMSSZ.md` file using actual UTC start time, with status IN PROGRESS and the current main baseline/commit when available. Update that same report as coverage is verified. Do not overwrite another run.
+- Finalise the report before completing the run: scan window, actual checked/total source counts by family, inaccessible or unverified sources and reasons, all six discovery categories, investigated candidates and links, evidence dates, maturity and selection/rejection reasons, outcome, and PR/CI status. Distinguish partial coverage from a verified no-change result. If interrupted, the initial/partial file remains visible.
+- Read the report back from the audit branch and link it in the user-facing report. Disclose write failures; do not claim persistence without verification. Never store credentials, prompts, customer data or sensitive topology.
+- Use the latest *fully covered completed* report as the coverage watermark; never advance it after partial/blocked runs. Until one exists, catch up from 2026-11-09, checking current catalogue baselines and all material developments not already represented in main. Continue to search for previously omitted established systems irrespective of date.
+- Keep reports out of main and do not create empty catalogue PRs. All catalogue changes retain the existing draft PR, validation and human-review rules.
+
 ## Materiality
 
 Use the rules in `docs/methodology.md`. In particular, a material change includes a release or formal status transition, a substantive standards revision, a new deployable signal, an incompatibility/deprecation/security issue, or primary evidence that changes a project conclusion.
@@ -44,8 +54,8 @@ Do not create a commit merely to refresh dates or record that nothing changed.
 
 ## If there is no material change
 
-- Make no repository mutation.
-- Report which source groups were checked and say that no material update was found.
+- Leave main, catalogue, landscape and changelog unchanged. Do not open a PR.
+- Finalise the durable audit report on the report-only branch and report actual coverage. A no-change conclusion requires complete verified coverage.
 
 ## If there is a material change
 
