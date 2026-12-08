@@ -477,6 +477,204 @@
       "url": "https://llm-d.ai/docs/dev/architecture/router/latency-predictor",
       "tracks": ["llm-d"],
       "check_for": ["prediction feature change", "training or feedback-loop change", "heterogeneous-pool support", "SLO scoring change", "prediction observability change"]
+    },
+    {
+      "id": "sglang-releases",
+      "organisation": "SGLang",
+      "url": "https://github.com/sgl-project/sglang/releases",
+      "tracks": [
+        "sglang-observability"
+      ],
+      "check_for": [
+        "release",
+        "metric semantic changes",
+        "cache and disaggregation evidence"
+      ]
+    },
+    {
+      "id": "sglang-production-metrics",
+      "organisation": "SGLang",
+      "url": "https://github.com/sgl-project/sglang/blob/main/docs/docs/references/production_metrics.mdx",
+      "tracks": [
+        "sglang-observability"
+      ],
+      "check_for": [
+        "TTFT and TPOT boundaries",
+        "sampling",
+        "new scheduler/cache metrics"
+      ]
+    },
+    {
+      "id": "gateway-inference-releases",
+      "organisation": "Kubernetes",
+      "url": "https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases",
+      "tracks": [
+        "kubernetes-gateway-inference-extension"
+      ],
+      "check_for": [
+        "API/conformance changes",
+        "EPP integration",
+        "release"
+      ]
+    },
+    {
+      "id": "gateway-inference-implementers",
+      "organisation": "Kubernetes",
+      "url": "https://gateway-api-inference-extension.sigs.k8s.io/guides/implementers/",
+      "tracks": [
+        "kubernetes-gateway-inference-extension"
+      ],
+      "check_for": [
+        "gateway/EPP protocol changes",
+        "service mapping",
+        "conformance"
+      ]
+    },
+    {
+      "id": "dynamo-releases",
+      "organisation": "NVIDIA Dynamo",
+      "url": "https://github.com/ai-dynamo/dynamo/releases",
+      "tracks": [
+        "nvidia-dynamo"
+      ],
+      "check_for": [
+        "releases",
+        "migration/routing/cache/latency semantics",
+        "new telemetry"
+      ]
+    },
+    {
+      "id": "dynamo-observability",
+      "organisation": "NVIDIA Dynamo",
+      "url": "https://docs.nvidia.com/dynamo/kubernetes/operations/observability",
+      "tracks": [
+        "nvidia-dynamo",
+        "nixl-telemetry"
+      ],
+      "check_for": [
+        "metrics and traces",
+        "routing/cache/worker evidence",
+        "NIXL integration"
+      ]
+    },
+    {
+      "id": "nixl-releases",
+      "organisation": "NIXL",
+      "url": "https://github.com/ai-dynamo/nixl/releases",
+      "tracks": [
+        "nixl-telemetry"
+      ],
+      "check_for": [
+        "release",
+        "transfer and telemetry changes",
+        "exporter maturity"
+      ]
+    },
+    {
+      "id": "nixl-telemetry-docs",
+      "organisation": "NIXL",
+      "url": "https://github.com/ai-dynamo/nixl/blob/main/docs/telemetry.md",
+      "tracks": [
+        "nixl-telemetry"
+      ],
+      "check_for": [
+        "event semantics",
+        "latency histograms",
+        "drop accounting",
+        "exporter changes"
+      ]
+    },
+    {
+      "id": "lmcache-releases",
+      "organisation": "LMCache",
+      "url": "https://github.com/LMCache/LMCache/releases",
+      "tracks": [
+        "lmcache-observability"
+      ],
+      "check_for": [
+        "release",
+        "transport/storage/cache semantics",
+        "observability"
+      ]
+    },
+    {
+      "id": "lmcache-observability-docs",
+      "organisation": "LMCache",
+      "url": "https://docs.lmcache.ai/mp/observability/index.html",
+      "tracks": [
+        "lmcache-observability"
+      ],
+      "check_for": [
+        "metric and trace changes",
+        "cache event semantics",
+        "mode compatibility"
+      ]
+    },
+    {
+      "id": "openinference-releases",
+      "organisation": "OpenInference",
+      "url": "https://github.com/Arize-ai/openinference/releases",
+      "tracks": [
+        "openinference"
+      ],
+      "check_for": [
+        "schema releases",
+        "instrumentation changes",
+        "GenAI mapping"
+      ]
+    },
+    {
+      "id": "openinference-spec",
+      "organisation": "OpenInference",
+      "url": "https://github.com/Arize-ai/openinference/tree/main/spec",
+      "tracks": [
+        "openinference"
+      ],
+      "check_for": [
+        "semantic changes",
+        "stability",
+        "privacy and interoperability"
+      ]
+    },
+    {
+      "id": "ntop-nprobe-docs",
+      "organisation": "ntop",
+      "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html",
+      "tracks": [
+        "ntop-nprobe",
+        "ntop-ntopng"
+      ],
+      "check_for": [
+        "flow collection and export semantics",
+        "normalisation",
+        "enrichment"
+      ]
+    },
+    {
+      "id": "ntop-ntopng-releases",
+      "organisation": "ntop",
+      "url": "https://github.com/ntop/ntopng/releases",
+      "tracks": [
+        "ntop-ntopng"
+      ],
+      "check_for": [
+        "releases",
+        "time series",
+        "alerting and analytics"
+      ]
+    },
+    {
+      "id": "ntop-ndpi-releases",
+      "organisation": "ntop",
+      "url": "https://github.com/ntop/nDPI/releases",
+      "tracks": [
+        "ntop-ndpi"
+      ],
+      "check_for": [
+        "classification changes",
+        "new releases",
+        "privacy implications"
+      ]
     }
   ]
 }
