@@ -92,12 +92,40 @@
       "domain": "inference",
       "type": "semantic-conventions",
       "maturity": "experimental",
-      "version": "Unreleased main; semantic changes through 2026-11-06",
-      "status_notes": "Still unreleased and experimental. From 2026-11-03 through 2026-11-06 main added real-time session conventions; deprecated the retrieval client span in favour of internal retrieval spans and gen_ai.retrieval.duration; consolidated workflow invocation into internal invoke-agent semantics; split execute-tool signals and renamed the span; added dedicated remote-agent invocation duration, request-stream attributes, structured-content requirements, logical inference-call counting, and exception events across inference, embeddings, agent, retrieval, and tool operations. Earlier unreleased A2A, delegation, content-capture, external-reference, metric, MCP-error, and context-propagation changes remain unversioned.",
-      "evidence": ["GenAI and A2A client and server spans", "caller-owned delegation and handoff type", "inference duration, time-to-first-chunk, and output-chunk timing", "dedicated embedding duration and per-operation input-token metrics", "tool and MCP operations", "provider-supplied tool-call ID on execute_tool spans", "MCP JSON-RPC and HTTP error types", "MCP session duration without per-operation transport dimensions", "conversation ID on tool spans and bounded same-process propagation", "sampling-relevant agent name", "stable main-agent entity and internal-span associations", "agent-skill name, source, resource, and script attributes", "positive known inference token contributions", "total and per-modality token usage", "cache-read, cache-write, and reasoning token subsets", "response finish reasons", "opt-in inference content on spans or events", "external content references", "real-time GenAI sessions", "internal retrieval spans and retrieval duration", "dedicated remote-agent invocation duration", "request streaming on agent operations", "exception events across inference, embeddings, agents, retrieval, and tools", "logical inference-call counts"],
+      "version": "v0.1.0 (2026-11-21); core semantic conventions v1.45.0",
+      "status_notes": "First standalone tagged GenAI semantic-convention release, v0.1.0, published 2026-11-21 and dependent on core v1.45.0. The release includes the previously tracked workflow/agent, tool, retrieval, A2A/delegation, usage, content, latency, error and context changes. Tagged generative-client span documentation still labels the conventions Development, including the streaming-resume cursor and response lifecycle status; a versioned release is not a stability promotion.",
+      "evidence": [
+        "GenAI and A2A client and server spans",
+        "caller-owned delegation and handoff type",
+        "inference duration, time-to-first-chunk, and output-chunk timing",
+        "dedicated embedding duration and per-operation input-token metrics",
+        "tool and MCP operations",
+        "provider-supplied tool-call ID on execute_tool spans",
+        "MCP JSON-RPC and HTTP error types",
+        "MCP session duration without per-operation transport dimensions",
+        "conversation ID on tool spans and bounded same-process propagation",
+        "sampling-relevant agent name",
+        "stable main-agent entity and internal-span associations",
+        "agent-skill name, source, resource, and script attributes",
+        "positive known inference token contributions",
+        "total and per-modality token usage",
+        "cache-read, cache-write, and reasoning token subsets",
+        "response finish reasons",
+        "opt-in inference content on spans or events",
+        "external content references",
+        "real-time GenAI sessions",
+        "internal retrieval spans and retrieval duration",
+        "dedicated remote-agent invocation duration",
+        "request streaming on agent operations",
+        "exception events across inference, embeddings, agents, retrieval, and tools",
+        "logical inference-call counts",
+        "streamed-response resume cursor",
+        "provider response lifecycle status",
+        "versioned GenAI schema baseline"
+      ],
       "relevance": "Improves persistent-agent, A2A, delegation, retrieval, real-time-session, tool-to-conversation, exception, latency, and payload correlation. Dedicated remote-agent and retrieval durations help separate orchestration delay from inference and network-visible request time.",
-      "limitations": "Experimental unreleased main, not a versioned release or stable cross-provider contract. The rapid retrieval, workflow, execute-tool, metric, and exception-event changes can create incompatible collector histories. A2A and transfer fields do not authenticate identity or delegation authority; omission does not prove zero activity; external references and captured content can expose access-bearing identifiers, prompts, completions, memory, retrieval data, and tool arguments. No convention coordinates cross-domain retention or proves outcome truth.",
-      "last_checked": "2026-11-09",
+      "limitations": "Versioned development-stage conventions, not a stable cross-provider contract. Breaking migrations include workflow/agent names, operation timing and token/cache fields. A2A and transfer fields do not authenticate identity or delegation authority; omission does not prove zero activity; captured content, identifiers, and resume cursors require data minimisation and disclosure policy. No convention coordinates cross-domain retention or proves outcome truth.",
+      "last_checked": "2026-12-08",
       "primary_sources": [
         {
           "title": "OpenTelemetry GenAI Semantic Conventions repository",
@@ -226,6 +254,14 @@
         {
           "title": "Agent request-stream attributes, 2026-11-06",
           "url": "https://github.com/open-telemetry/semantic-conventions-genai/commit/af28cec3dc071d5df2ffaf310773b5d73a0320b5"
+        },
+        {
+          "title": "open-telemetry/semantic-conventions-genai v0.1.0 release",
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0"
+        },
+        {
+          "title": "Tagged v0.1.0 GenAI client span conventions (Development)",
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/v0.1.0/docs/gen-ai/gen-ai-spans.md"
         }
       ]
     },
@@ -316,12 +352,50 @@
       "domain": "inference",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v0.33.0 release published 2026-11-02 via tag v0.33.0rc3",
-      "status_notes": "GitHub published a non-prerelease release named v0.33.0 on 2026-11-02, but its tag is v0.33.0rc3; this catalogue records the inconsistency rather than silently treating the tag as final. The release adds Mooncake Prometheus metrics, custom Rust-frontend histogram buckets, per-request Rust-frontend metrics, streaming kv_transfer_params, dynamic profiler options, HTTP 503 while generation is paused, and watchdog stack dumps, alongside substantial KV-transfer, offload, and fault-tolerance changes.",
-      "evidence": ["queue time", "time to first token", "generation time", "streamed-event inter-token latency", "request time per output token", "token rate", "model forward time", "model execute time", "Responses API per-request timing", "Responses cache-write token count", "prompt tokens cached by device, host, disk, peer-to-peer, or external source", "KV-fetch requests by stage", "admission rejection counts", "watermark request counts", "KV transport failure and expiry metrics", "CPU-offload and HiSparse residency metrics", "HiSparse host-block lifetime, idle-before-eviction, and reuse-gap histograms", "encoder-connector metrics", "custom histogram buckets", "JSON-formatted logs", "per-session profiling controls", "speculative-decoding acceptance length", "draft acceptance rate", "accepted-draft distribution", "Mooncake Prometheus metrics", "Rust-frontend per-request metrics and custom histogram buckets", "streaming KV-transfer parameters", "dynamic profiler options", "paused-generation HTTP 503 responses", "watchdog engine and worker stack dumps"],
+      "version": "v0.35.0 (2026-12-08); v0.34.0 (2026-11-16)",
+      "status_notes": "GitHub published a non-prerelease release named v0.33.0 on 2026-11-02, but its tag is v0.33.0rc3; this catalogue records the inconsistency rather than silently treating the tag as final. The release adds Mooncake Prometheus metrics, custom Rust-frontend histogram buckets, per-request Rust-frontend metrics, streaming kv_transfer_params, dynamic profiler options, HTTP 503 while generation is paused, and watchdog stack dumps, alongside substantial KV-transfer, offload, and fault-tolerance changes. The non-prerelease v0.34.0 introduces extensible KV cache by default (sized after warmup), opt-in cache-aware admission, NIXL push mode and asynchronous KV-load controls. Non-prerelease v0.35.0 adds time_to_first_content_token_ms to per-request metrics, /health_generate generation readiness, optional GPU timing/workload iteration snapshots, encoder cache events, CPU KV chunk eviction metrics, Rust frontend OffloadingConnector/preemption metrics, and request recomputation after recovery.",
+      "evidence": [
+        "queue time",
+        "time to first token",
+        "generation time",
+        "streamed-event inter-token latency",
+        "request time per output token",
+        "token rate",
+        "model forward time",
+        "model execute time",
+        "Responses API per-request timing",
+        "Responses cache-write token count",
+        "prompt tokens cached by device, host, disk, peer-to-peer, or external source",
+        "KV-fetch requests by stage",
+        "admission rejection counts",
+        "watermark request counts",
+        "KV transport failure and expiry metrics",
+        "CPU-offload and HiSparse residency metrics",
+        "HiSparse host-block lifetime, idle-before-eviction, and reuse-gap histograms",
+        "encoder-connector metrics",
+        "custom histogram buckets",
+        "JSON-formatted logs",
+        "per-session profiling controls",
+        "speculative-decoding acceptance length",
+        "draft acceptance rate",
+        "accepted-draft distribution",
+        "Mooncake Prometheus metrics",
+        "Rust-frontend per-request metrics and custom histogram buckets",
+        "streaming KV-transfer parameters",
+        "dynamic profiler options",
+        "paused-generation HTTP 503 responses",
+        "watchdog engine and worker stack dumps",
+        "first content token time",
+        "generation readiness endpoint",
+        "optional GPU iteration timings and workload snapshots",
+        "encoder cache events",
+        "CPU KV chunk eviction metrics",
+        "Rust frontend offload and preemption metrics",
+        "cache-aware admission and request recomputation after recovery"
+      ],
       "relevance": "Separates inference queue, execution, cache-transfer, frontend, and failure behavior that otherwise appears as one request time. The release expands deployable per-request and KV-transfer evidence, while watchdog dumps improve diagnosis of stuck engines.",
-      "limitations": "The release metadata conflicts: GitHub marks it non-prerelease and names it v0.33.0, while the tag remains v0.33.0rc3. Signals and enabled options vary by frontend, connector, and deployment; per-request timing remains optional and acceptance metrics remain experimental. Implementation-specific cache and transfer fields do not establish provider-neutral semantics or transferable state, and profiling, stack, timing, and cache evidence can expose workload or implementation details.",
-      "last_checked": "2026-11-09",
+      "limitations": "The earlier v0.33.0rc3 tag conflict remains historical. v0.34.0 changes default block size and cache sizing, so comparable cache measurements require version/configuration context. v0.35.0 per-request metrics and optional logging are deployment- and frontend-dependent; readiness is not a service-level guarantee and first-content timing is not necessarily first-token timing. Cache/transfer signals do not establish cross-provider state portability. Profiling, logs, timing and cache evidence can expose workload and implementation details.",
+      "last_checked": "2026-12-08",
       "primary_sources": [
         {
           "title": "vLLM metrics and OpenTelemetry tracing",
@@ -358,6 +432,14 @@
         {
           "title": "vLLM v0.33.0 release via v0.33.0rc3 tag, 2026-11-02",
           "url": "https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3"
+        },
+        {
+          "title": "vllm-project/vllm v0.34.0 release",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"
+        },
+        {
+          "title": "vllm-project/vllm v0.35.0 release",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
         }
       ]
     },
@@ -1231,18 +1313,328 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v1.0.0 (2026-10-20); rolling architecture and operations documentation",
-      "status_notes": "Production-oriented Kubernetes inference-serving stack whose Router and Endpoint Picker (EPP) use live model-server and cache state to select endpoints. v1.0.0 aligns core components; current architecture documents real-time metric ingestion, KV-cache-aware routing, flow control, prefill/decode disaggregation, and an online latency predictor for TTFT and TPOT.",
-      "evidence": ["real-time endpoint and model-server state", "queue depth and running requests", "KV-cache utilisation and prefix-cache affinity", "predicted and observed TTFT", "predicted and observed TPOT", "request, error, latency and scheduler metrics", "KV-cache index and event metrics", "Prometheus metrics and Grafana dashboards", "OpenTelemetry distributed tracing", "SLO violation and admission signals"],
-      "relevance": "Concrete implementation evidence that observability can become an input to inference placement rather than only a troubleshooting output: the EPP scores candidate endpoints using live load, cache and latency signals, and can feed observed latency back into an online predictor.",
-      "limitations": "The documented control loop operates within an llm-d/Kubernetes inference environment and does not define cross-provider or cross-organisational correlation, disclosure policy, network-path evidence, or portable KV/state semantics. Predictor assumptions include homogeneous inference pools; metric and tracing exposure remains deployment-specific.",
-      "last_checked": "2026-11-24",
+      "version": "v1.1.0 (2026-12-07); v1.0.0 (2026-10-20)",
+      "status_notes": "Production-oriented Kubernetes inference-serving stack whose Router and Endpoint Picker (EPP) use live model-server and cache state to select endpoints. v1.0.0 aligns core components; current architecture documents real-time metric ingestion, KV-cache-aware routing, flow control, prefill/decode disaggregation, and an online latency predictor for TTFT and TPOT. v1.1.0, published 2026-12-07 15:10 UTC, introduces an experimental multi-cluster guide with hub-level scoring and local cluster endpoint scheduling, Alpha rendezvous affinity/failover and p2p-syncer for direct EPP replica endpoint-state exchange. It also adds count/byte queue bounds, Retry-After on capacity rejection, Alpha weighted fair share/cache-aware admission/QoS plugins, opt-in OTel GenAI metrics mapping, trace exemplars and coordinator/KV-index/fairness dashboards. The active-active design remains an RFC within the project.",
+      "evidence": [
+        "real-time endpoint and model-server state",
+        "queue depth and running requests",
+        "KV-cache utilisation and prefix-cache affinity",
+        "predicted and observed TTFT",
+        "predicted and observed TPOT",
+        "request, error, latency and scheduler metrics",
+        "KV-cache index and event metrics",
+        "Prometheus metrics and Grafana dashboards",
+        "OpenTelemetry distributed tracing",
+        "SLO violation and admission signals",
+        "hub-to-cluster endpoint scoring and cluster-local scheduling",
+        "Alpha rendezvous affinity and failover",
+        "Alpha EPP peer endpoint/priority-band queue state",
+        "per-flow queue count/byte bounds and Retry-After",
+        "opt-in OTel GenAI metrics mapping",
+        "trace exemplars",
+        "coordinator, KV-index and fairness dashboards"
+      ],
+      "relevance": "Demonstrates live load/cache/latency observability as an execution input, and extends the local control-loop pattern to hierarchical multi-cluster routing. Explicitly exposes affinity, failover, admission and scheduler evidence relevant to placement and incident attribution.",
+      "limitations": "Experimental multi-cluster and Alpha EPP peer-state mechanisms are not mature cross-provider federation. The release describes hub routing across deployments serving the same model; this does not establish independently administered provider interoperability, authorised evidence exchange, end-to-end network-path attribution or portable state semantics. Optional mapping and telemetry are deployment-specific; the documented active-active design is still a project RFC.",
+      "last_checked": "2026-12-08",
       "primary_sources": [
-        {"title": "llm-d v1.0.0 release", "url": "https://github.com/llm-d/llm-d/releases/tag/v1.0.0"},
-        {"title": "llm-d architecture", "url": "https://llm-d.ai/docs/dev/architecture"},
-        {"title": "llm-d latency predictor", "url": "https://llm-d.ai/docs/dev/architecture/router/latency-predictor"},
-        {"title": "llm-d Router metrics", "url": "https://llm-d.ai/docs/operations/observability/router-metrics"},
-        {"title": "llm-d monitoring stack", "url": "https://github.com/llm-d/llm-d/blob/main/docs/operations/observability/setup.md"}
+        {
+          "title": "llm-d v1.0.0 release",
+          "url": "https://github.com/llm-d/llm-d/releases/tag/v1.0.0"
+        },
+        {
+          "title": "llm-d architecture",
+          "url": "https://llm-d.ai/docs/dev/architecture"
+        },
+        {
+          "title": "llm-d latency predictor",
+          "url": "https://llm-d.ai/docs/dev/architecture/router/latency-predictor"
+        },
+        {
+          "title": "llm-d Router metrics",
+          "url": "https://llm-d.ai/docs/operations/observability/router-metrics"
+        },
+        {
+          "title": "llm-d monitoring stack",
+          "url": "https://github.com/llm-d/llm-d/blob/main/docs/operations/observability/setup.md"
+        },
+        {
+          "title": "llm-d/llm-d v1.1.0 release",
+          "url": "https://github.com/llm-d/llm-d/releases/tag/v1.1.0"
+        },
+        {
+          "title": "Experimental multi-cluster routing guide (release-1.1)",
+          "url": "https://github.com/llm-d/llm-d/tree/release-1.1/guides/multi-cluster-routing"
+        }
+      ]
+    },
+    {
+      "id": "sglang-observability",
+      "name": "SGLang serving observability",
+      "domain": "inference",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v1.0.0 (2026-12-04)",
+      "status_notes": "Released inference serving system with opt-in Prometheus metrics; tagged documentation specifies first-token, end-to-end and token latency measurements and cache hit-rate semantics. v1.0.0 restricts administrative endpoints (including profiling and generation controls) to an admin key.",
+      "evidence": [
+        "TTFT",
+        "end-to-end request latency",
+        "inter-token latency",
+        "request-weighted TPOT",
+        "cache hit rate",
+        "throughput"
+      ],
+      "relevance": "Provides an independent serving-runtime evidence source and illustrates why latency measurement boundaries and histogram weighting must be explicit across implementations.",
+      "limitations": "TTFT ends at different points for streaming versus non-streaming requests; token-weighted inter-token latency is not interchangeable with request-weighted TPOT. Metrics require configuration and do not establish cross-domain task identity or causal attribution.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "sgl-project/sglang v1.0.0 release",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+        },
+        {
+          "title": "Tagged production metrics",
+          "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/references/production_metrics.mdx"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-gateway-inference-extension",
+      "name": "Kubernetes Gateway API Inference Extension",
+      "domain": "compute-network",
+      "type": "project-api",
+      "maturity": "implementation",
+      "version": "v1.6.2 (2026-09-17); v1.6.0 (2026-08-17)",
+      "status_notes": "Kubernetes project API and conformance model for inference-specific endpoint selection. InferencePool integrates with the gateway data plane and delegates selection to EPP. The v1.6.0 release moved the full-featured EPP, body-based routing and latency predictor to llm-d; the API boundary remains independently relevant.",
+      "evidence": [
+        "InferencePool and endpoint mapping",
+        "gateway-to-EPP callout",
+        "model-aware routing",
+        "per-request criticality",
+        "endpoint load and capacity input"
+      ],
+      "relevance": "Separates a reusable gateway/selection API from individual scheduling implementations, making it a concrete deployment boundary for local placement evidence.",
+      "limitations": "Kubernetes conformance is not cross-provider or IETF standardisation; available metrics and scoring are implementation-dependent. Does not provide a cross-domain evidence envelope, task-to-network mapping or disclosure policy.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "kubernetes-sigs/gateway-api-inference-extension v1.6.2 release",
+          "url": "https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/tag/v1.6.2"
+        },
+        {
+          "title": "kubernetes-sigs/gateway-api-inference-extension v1.6.0 release",
+          "url": "https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/tag/v1.6.0"
+        },
+        {
+          "title": "Kubernetes implementer guide",
+          "url": "https://gateway-api-inference-extension.sigs.k8s.io/guides/implementers/"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-dynamo",
+      "name": "NVIDIA Dynamo distributed inference observability",
+      "domain": "compute-network",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v1.7.1 (2026-12-04); documented v1.0.0 metrics baseline",
+      "status_notes": "Distributed serving runtime with documented Prometheus frontend, router, KV-indexer and worker signals, including per-worker prefill/decode state and last observed TTFT. The v1.7.1 patch corrects migration metric semantics: the limit gauge reports the frontend setting, and the migration counter counts permitted retries once at start, excluding the initial request and blocked retries.",
+      "evidence": [
+        "frontend request latency",
+        "router overhead",
+        "KV-cache index events",
+        "active prefill tokens and decode blocks by worker",
+        "last observed TTFT and inter-token latency",
+        "migration limit and permitted-retry count"
+      ],
+      "relevance": "Adds concrete evidence of routing, cache affinity and migration decisions across distributed serving workers; the migration-counter correction is especially relevant to retry lineage and interpretation.",
+      "limitations": "Documented baseline metrics and later release changes are version-specific. Separate component registries/labels and optional transfer telemetry need explicit joining; aggregate migration metrics do not prove an individual task's retry lineage or portable cross-provider state.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "ai-dynamo/dynamo v1.7.1 release",
+          "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.7.1"
+        },
+        {
+          "title": "Versioned Dynamo metrics documentation",
+          "url": "https://docs.nvidia.com/dynamo/v1.0.0/user-guides/observability-local/metrics"
+        }
+      ]
+    },
+    {
+      "id": "nixl-telemetry",
+      "name": "NVIDIA Inference Xfer Library (NIXL) telemetry",
+      "domain": "compute-network",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v1.5.2 (2026-10-29); telemetry additions in v1.5.0 (2026-09-30)",
+      "status_notes": "NIXL implements point-to-point inference data movement across memory and storage backends, with core runtime telemetry. v1.5.0 added transfer/posting latency histograms, configurable metric selection, and experimental multi-process Prometheus aggregation. Tagged v1.5.2 telemetry documentation explicitly labels Prometheus and DOCA exporters experimental.",
+      "evidence": [
+        "transfer timing and posting timing",
+        "transfer errors and remote disconnect events",
+        "producer-side dropped telemetry events",
+        "configurable latency histograms",
+        "experimental multi-process metrics aggregation"
+      ],
+      "relevance": "Makes KV-cache and embedding transfer performance observable below the inference scheduler, potentially helping distinguish state transfer overhead from network or compute delay.",
+      "limitations": "Telemetry exporter maturity is separate from the released transfer library; event loss is possible and a transfer metric alone does not identify a WAN path, independent provider, inference task or causal relationship. Backend, exporter and measurement settings affect comparability.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "ai-dynamo/nixl v1.5.0 release",
+          "url": "https://github.com/ai-dynamo/nixl/releases/tag/v1.5.0"
+        },
+        {
+          "title": "ai-dynamo/nixl v1.5.2 release",
+          "url": "https://github.com/ai-dynamo/nixl/releases/tag/v1.5.2"
+        },
+        {
+          "title": "Tagged telemetry documentation",
+          "url": "https://github.com/ai-dynamo/nixl/blob/v1.5.2/docs/telemetry.md"
+        }
+      ]
+    },
+    {
+      "id": "lmcache-observability",
+      "name": "LMCache KV-cache observability",
+      "domain": "compute-network",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v0.5.9 (2026-12-02); rolling multiprocess documentation",
+      "status_notes": "KV-cache management layer for inference. Multiprocess documentation describes an EventBus supporting Prometheus metrics via OTel, optional OTel log forwarding and per-request timing spans. v0.5.9 switches the multiprocess default transport to gRPC, deprecates ZMQ, and carries effective chunk size through registration and integration.",
+      "evidence": [
+        "cache efficiency and lifecycle metrics",
+        "per-request cache latency spans",
+        "storage and cache events",
+        "chunk sizing and lookup context",
+        "Prometheus metrics and optional OTel logs"
+      ],
+      "relevance": "Exposes externalised cache/storage evidence as distinct from the inference engine, making state locality, retrieval delay and reuse relevant to placement and troubleshooting.",
+      "limitations": "Rolling documentation may describe features beyond the tagged release; availability depends on mode, backend and configuration. Changing chunk size and transport can affect comparisons. Cache presence or observed transfer is not proof of portable state or cross-operator authorisation.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "LMCache/LMCache v0.5.9 release",
+          "url": "https://github.com/LMCache/LMCache/releases/tag/v0.5.9"
+        },
+        {
+          "title": "Multiprocess observability documentation",
+          "url": "https://docs.lmcache.ai/mp/observability/index.html"
+        }
+      ]
+    },
+    {
+      "id": "openinference",
+      "name": "OpenInference AI application observability",
+      "domain": "task-context",
+      "type": "semantic-conventions",
+      "maturity": "implementation",
+      "version": "semantic-conventions-v0.0.2 (2026-12-03); project instrumentation packages separately versioned",
+      "status_notes": "Project-defined AI tracing attribute schema and span taxonomy layered on OpenTelemetry/OTLP, with a versioned machine-readable registry and instrumentation packages. The tagged specification describes LLM, agent, tool and retrieval operations, quality feedback, and experimental export of OTel gen_ai attributes.",
+      "evidence": [
+        "AI span-kind taxonomy",
+        "LLM and agent spans",
+        "tool and retrieval spans",
+        "token counts and metadata",
+        "quality feedback correlated with operations",
+        "experimental GenAI-convention export"
+      ],
+      "relevance": "Adds an implemented application evidence vocabulary that can be compared with the OTel GenAI conventions; helps expose semantic translation and double-instrumentation risks.",
+      "limitations": "A project specification, not an IETF/W3C standard or universal interoperability contract. GenAI dual export is experimental; semantic mapping, capture minimisation, trace-context propagation and cross-domain disclosure remain deployment concerns.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "Arize-ai/openinference semantic-conventions-v0.0.2 release",
+          "url": "https://github.com/Arize-ai/openinference/releases/tag/semantic-conventions-v0.0.2"
+        },
+        {
+          "title": "Tagged OpenInference specification",
+          "url": "https://github.com/Arize-ai/openinference/blob/semantic-conventions-v0.0.2/spec/README.md"
+        }
+      ]
+    },
+    {
+      "id": "ntop-nprobe",
+      "name": "ntop nProbe flow collection and normalisation",
+      "domain": "flow-routing",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "Rolling official product and ntopng guide documentation; existing 2026-09-10 note",
+      "status_notes": "Network-local flow collector/probe translates NetFlow, IPFIX and sFlow, generates flows from packet capture, and can filter and enrich observations before forwarding them. The existing ntop note is now represented in the machine-readable catalogue.",
+      "evidence": [
+        "flow endpoints and timing",
+        "volume and exporter/interface context",
+        "normalised flow records",
+        "filtering and sampling",
+        "optional DPI enrichment"
+      ],
+      "relevance": "Concrete network-side participant-gateway input that complements task and inference instrumentation.",
+      "limitations": "Sampling and exporter semantics affect timing and accuracy; optional enrichment can expose sensitive metadata; flow identity is not task identity. Some features require licensing.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "nProbe product",
+          "url": "https://www.ntop.org/products/netflow-probes/nprobe/"
+        },
+        {
+          "title": "nProbe/ntopng collection guide",
+          "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html"
+        }
+      ]
+    },
+    {
+      "id": "ntop-ntopng",
+      "name": "ntopng traffic analytics",
+      "domain": "flow-routing",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "Rolling documentation; existing 2026-09-10 note",
+      "status_notes": "Network traffic analytics, historical time series and alerting. Official documentation describes normalised nProbe input and high-resolution time-series capabilities.",
+      "evidence": [
+        "flow and traffic analytics",
+        "time-series observations",
+        "anomaly and threshold alerts",
+        "historical trends"
+      ],
+      "relevance": "Helps preserve and inspect network-local evidence when short-lived events would be obscured by coarse averaging.",
+      "limitations": "Resolution depends on input export and aggregation. A local anomaly does not by itself identify an AI task or establish causal delay.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "nProbe and ntopng collection guide",
+          "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html"
+        },
+        {
+          "title": "High-resolution time series",
+          "url": "https://www.ntop.org/observability-enabling-high-resolution-timeseries-in-ntopng/"
+        }
+      ]
+    },
+    {
+      "id": "ntop-ndpi",
+      "name": "ntop nDPI protocol and application classification",
+      "domain": "flow-routing",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "Rolling official product documentation; existing 2026-09-10 note",
+      "status_notes": "Traffic classification library for protocol/application enrichment of network observations, including the nProbe integration described in the existing ntop note.",
+      "evidence": [
+        "protocol classification",
+        "application classification",
+        "enriched flow metadata"
+      ],
+      "relevance": "Adds locally inferred application context to flow evidence without requiring raw packet disclosure across an organisational boundary.",
+      "limitations": "Classification accuracy and visibility depend on traffic and encryption; no universal AI-task identity or causal mapping. Classification and inferred application metadata can be sensitive.",
+      "last_checked": "2026-12-08",
+      "primary_sources": [
+        {
+          "title": "nDPI product documentation",
+          "url": "https://www.ntop.org/products/deep-packet-inspection/ndpi/"
+        },
+        {
+          "title": "nProbe integration guide",
+          "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html"
+        }
       ]
     },
     {
