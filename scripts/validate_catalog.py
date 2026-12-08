@@ -53,6 +53,8 @@ PRIMARY_HOSTS = {
     "modelcontextprotocol.io",
     "www.ntop.org",
     "llm-d.ai",
+    "docs.lmcache.ai",
+    "gateway-api-inference-extension.sigs.k8s.io",
 }
 
 
