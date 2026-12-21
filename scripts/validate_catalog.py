@@ -54,6 +54,8 @@ PRIMARY_HOSTS = {
     "www.ntop.org",
     "llm-d.ai",
     "docs.lmcache.ai",
+    "agentgateway.dev",
+    "arize.com",
     "gateway-api-inference-extension.sigs.k8s.io",
 }
 

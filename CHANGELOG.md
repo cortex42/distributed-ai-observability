@@ -4,6 +4,9 @@ Material changes to the landscape and catalogue are recorded here. Routine scans
 
 ## Unreleased
 
+- Targeted manual recovery on 21 December 2026: updated OpenTelemetry core v1.46.0, OpenMetrics 2.0 rc2, QoO to Informational RFC 10084, OPSAWG Data Manifest -17, NIXL v1.6.0 sampled two-ended transfer tracing, and LMCache v0.6.0rc2 pre-release cache-accounting caveats.
+- Added agentgateway, Mooncake and Arize Phoenix as individually documented implementations; six authoritative monitoring sources added. Explicitly retained limits on cross-operator correlation, disclosure, state portability and outcome comparability. Partial coverage only; FOX remains unchanged.
+
 - Manual catch-up scan on 8 December 2026: recorded OpenTelemetry GenAI v0.1.0 (first standalone release, still Development), vLLM v0.34.0/v0.35.0 and llm-d v1.1.0 (experimental multi-cluster routing and Alpha EPP peer-state mechanisms).
 - Added six missing implementation/API/semantic-convention entries: SGLang, Kubernetes Gateway API Inference Extension, NVIDIA Dynamo, NIXL, LMCache and OpenInference. Synchronized the existing ntop note into three catalogue entries for nProbe, ntopng and nDPI.
 - Added 15 monitoring sources, with explicit version, optional feature, local-scope, correlation, privacy and interoperability caveats. Full watchlist review remains incomplete; unverified IETF revision leads are not promoted to factual catalogue updates. FOX remains unchanged.
