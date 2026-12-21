@@ -65,12 +65,26 @@
       "domain": "task-context",
       "type": "semantic-conventions",
       "maturity": "standard",
-      "version": "1.45.0",
-      "status_notes": "Release v1.45.0 was published 2026-11-02. It stabilizes RPC spans and call-duration metrics for gRPC and Dubbo; renames rpc.response.status_code to rpc.status_code; replaces generic request/response metadata with header and trailer attributes; adds MongoDB and Oracle context propagation, network endpoint attributes, opt-in HTTP body content, and refinements for JSON-RPC and generic reference-valued attributes.",
-      "evidence": ["spans", "metrics", "events", "logs", "resources", "stable gRPC and Dubbo RPC spans and duration metrics", "RPC status, header, and trailer attributes", "MongoDB and Oracle context propagation", "network endpoint AS, organisation, MAC, and prefix attributes", "opt-in HTTP request and response body content"],
-      "relevance": "A shared vocabulary is necessary to combine evidence produced by different implementations. Version 1.45.0 also makes RPC and endpoint evidence more consistent for joining agent, tool, database, and network observations.",
-      "limitations": "Semantic compatibility does not guarantee context propagation, authorisation, retention, or topology mapping. The RPC attribute rename and metadata replacement require version-aware collectors, while HTTP bodies and network identifiers can expose sensitive payload or topology information.",
-      "last_checked": "2026-11-09",
+      "version": "1.46.0",
+      "status_notes": "Release v1.45.0 was published 2026-11-02. It stabilizes RPC spans and call-duration metrics for gRPC and Dubbo; renames rpc.response.status_code to rpc.status_code; replaces generic request/response metadata with header and trailer attributes; adds MongoDB and Oracle context propagation, network endpoint attributes, opt-in HTTP body content, and refinements for JSON-RPC and generic reference-valued attributes. Release v1.46.0 (2026-12-14) expands network.type and network.transport with Development EtherType and protocol-number members, requires timely accounting for SDK processor queue-full drops, adds Linux pressure-stall metrics, stabilises service.criticality, and changes resource/entity and Kubernetes volume attribute names.",
+      "evidence": [
+        "spans",
+        "metrics",
+        "events",
+        "logs",
+        "resources",
+        "stable gRPC and Dubbo RPC spans and duration metrics",
+        "RPC status, header, and trailer attributes",
+        "MongoDB and Oracle context propagation",
+        "network endpoint AS, organisation, MAC, and prefix attributes",
+        "opt-in HTTP request and response body content",
+        "network protocol classification (Development additions)",
+        "SDK span/log drop accounting",
+        "Linux CPU, memory, I/O and IRQ pressure-stall signals"
+      ],
+      "relevance": "A shared vocabulary is necessary to combine evidence produced by different implementations. Version 1.45.0 also makes RPC and endpoint evidence more consistent for joining agent, tool, database, and network observations. v1.46.0 helps distinguish instrumentation loss and local resource pressure from absence of a task or network event.",
+      "limitations": "Semantic compatibility does not guarantee context propagation, authorisation, retention, or topology mapping. The RPC attribute rename and metadata replacement require version-aware collectors, while HTTP bodies and network identifiers can expose sensitive payload or topology information. New enum members remain Development, and old and new entity/attribute names require explicit schema-version handling; missing spans are not proof that an event did not occur.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
           "title": "OpenTelemetry Semantic Conventions",
@@ -83,6 +97,10 @@
         {
           "title": "OpenTelemetry Semantic Conventions v1.45.0 release, 2026-11-02",
           "url": "https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.45.0"
+        },
+        {
+          "title": "OpenTelemetry Semantic Conventions v1.46.0 release, 2026-12-14",
+          "url": "https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.46.0"
         }
       ]
     },
@@ -333,15 +351,19 @@
       "domain": "metrics",
       "type": "wire-format",
       "maturity": "candidate",
-      "version": "2.0.0-rc1 (October 2026; upstream status Experimental)",
-      "status_notes": "OpenMetrics 2.0.0-rc1 was published in October 2026. Under this catalogue's maturity rules a release candidate is candidate work, while the upstream specification page still explicitly labels its status Experimental.",
-      "evidence": ["metrics", "metadata", "modern Prometheus data types"],
+      "version": "2.0.0-rc2 (December 2026; upstream status Experimental)",
+      "status_notes": "OpenMetrics 2.0.0-rc2 was published in December 2026, superseding rc1. Catalogue maturity remains candidate; upstream explicitly retains Experimental status and reserves the possibility of compatibility breaks based on adopter feedback.",
+      "evidence": [
+        "metrics",
+        "metadata",
+        "modern Prometheus data types"
+      ],
       "relevance": "Improves alignment between Prometheus exposition and the OpenTelemetry data model while providing a concrete release candidate for compatibility testing.",
-      "limitations": "Not a stable 2.0 release. Upstream still labels rc1 Experimental, and production adoption, downgrade behaviour, and compatibility with existing scrapers remain to be established.",
-      "last_checked": "2026-11-09",
+      "limitations": "Not a stable 2.0 release. Adoption, downgrade behaviour and compatibility with existing collectors and scrapers remain to be established.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
-          "title": "OpenMetrics 2.0.0-rc1 specification, October 2026",
+          "title": "OpenMetrics 2.0.0-rc2 specification, December 2026",
           "url": "https://prometheus.io/docs/specs/om/open_metrics_spec_2_0/"
         }
       ]
@@ -752,17 +774,25 @@
       "id": "quality-of-outcome",
       "name": "Quality of Outcome (QoO)",
       "domain": "compute-network",
-      "type": "internet-draft",
-      "maturity": "candidate",
-      "version": "draft-ietf-ippm-qoo-11",
-      "status_notes": "IETF working-group document in advanced processing at baseline; defines application-specific network quality assessment and outcome scores.",
-      "evidence": ["application performance requirements", "network quality distributions", "outcome score"],
+      "type": "framework",
+      "maturity": "framework",
+      "version": "RFC 10084 (Informational, November 2026)",
+      "status_notes": "Published as IETF-consensus Informational RFC 10084 in November 2026, superseding draft-ietf-ippm-qoo-11. The framework maps assessed network conditions into application-specific outcome scores between unacceptable and optimal performance thresholds.",
+      "evidence": [
+        "application performance requirements",
+        "network quality distributions",
+        "outcome score"
+      ],
       "relevance": "May help translate network measurements into an application-facing signal suitable for placement or troubleshooting.",
-      "limitations": "A quality score does not identify the causal component and may hide distribution or measurement assumptions.",
-      "last_checked": "2026-08-13",
+      "limitations": "A quality score does not identify the causal component and may hide distribution or measurement assumptions. This is an Informational RFC, not Standards Track or a cross-operator exchange protocol. Comparable scores need explicit application thresholds, observer, measurement method and window.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
-          "title": "Quality of Outcome",
+          "title": "RFC 10084: Quality of Outcome (QoO), November 2026",
+          "url": "https://datatracker.ietf.org/doc/rfc10084/"
+        },
+        {
+          "title": "Prior IPPM working-group draft",
           "url": "https://datatracker.ietf.org/doc/draft-ietf-ippm-qoo/"
         }
       ]
@@ -849,20 +879,34 @@
       "domain": "device-telemetry",
       "type": "internet-draft",
       "maturity": "candidate",
-      "version": "draft-ietf-opsawg-collected-data-manifest-16",
-      "status_notes": "IETF OPSAWG document revision -16, posted 2026-10-05, moved to IESG Evaluation::AD Followup on 2026-10-22 after the IESG ballot. The document has enough positions to pass once four DISCUSS positions are resolved; IANA reports actions needed, and automated YANG validation reports no errors or warnings.",
-      "evidence": ["platform identity and vendor", "software and operating-system versions", "YANG library and schema revisions", "subscription identifier", "configured collection mode", "actual collection period"],
+      "version": "draft-ietf-opsawg-collected-data-manifest-17",
+      "status_notes": "IETF OPSAWG revision -17, posted 2026-11-15, addresses IESG feedback. Appendix B records changed current-period augmentation, effective-time/baseline/late-update and uncertain-context rules, restart/resynchronisation and identifier-reuse handling, and stronger access control and integrity considerations for stored data. Datatracker continues to show IESG Evaluation::AD Followup and IANA Version Changed - Review Needed.",
+      "evidence": [
+        "platform identity and vendor",
+        "software and operating-system versions",
+        "YANG library and schema revisions",
+        "subscription identifier",
+        "configured collection mode",
+        "actual collection period",
+        "effective-time and baseline records",
+        "late updates and uncertain context",
+        "restart and identifier-reuse context"
+      ],
       "relevance": "Makes YANG telemetry more defensible for later analysis by binding observations to the platform, schema, subscription, and collection conditions under which they were produced.",
-      "limitations": "Not yet approved or published as an RFC; four IESG DISCUSS positions require resolution, AD follow-up and IANA actions remain, and there is no current telechat date. The Platform Manifest and current-period augmentation are normative, but the Data Collection Manifest remains a non-normative example because YANG lacks design-time schema mount. Data lineage, task correlation, cross-domain disclosure policy, and proof that metadata is accurate are out of scope.",
-      "last_checked": "2026-10-26",
+      "limitations": "Not yet approved or published as an RFC; AD follow-up and IANA review remain. Platform Manifest and current-period augmentation are normative, but Data Collection Manifest remains a non-normative example because YANG lacks design-time schema mount. Data lineage, AI-task correlation, cross-domain disclosure policy and proof of metadata accuracy remain out of scope.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
-          "title": "A Data Manifest for Contextualized Telemetry Data, revision -16",
-          "url": "https://datatracker.ietf.org/doc/draft-ietf-opsawg-collected-data-manifest/"
+          "title": "A Data Manifest for Contextualized Telemetry Data, revision -17, 2026-11-15",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-opsawg-collected-data-manifest/17/"
         },
         {
           "title": "Data Manifest document history, IESG ballot, and review activity",
           "url": "https://datatracker.ietf.org/doc/draft-ietf-opsawg-collected-data-manifest/history/"
+        },
+        {
+          "title": "Current Datatracker status",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-opsawg-collected-data-manifest/"
         }
       ]
     },
@@ -1467,18 +1511,19 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v1.5.2 (2026-10-29); telemetry additions in v1.5.0 (2026-09-30)",
-      "status_notes": "NIXL implements point-to-point inference data movement across memory and storage backends, with core runtime telemetry. v1.5.0 added transfer/posting latency histograms, configurable metric selection, and experimental multi-process Prometheus aggregation. Tagged v1.5.2 telemetry documentation explicitly labels Prometheus and DOCA exporters experimental.",
+      "version": "v1.6.0 (2026-12-11); telemetry additions in v1.5.0",
+      "status_notes": "NIXL implements point-to-point inference data movement across memory and storage backends, with core runtime telemetry. v1.5.0 added transfer/posting latency histograms, configurable metric selection, and experimental multi-process Prometheus aggregation. Tagged v1.5.2 telemetry documentation explicitly labels Prometheus and DOCA exporters experimental. v1.6.0 adds application-accessible transfer trace information in C++ and Python: request ID, execution number and W3C traceparent. Sampled UCX notifications carry the identifier to the receiver, enabling two-ended transfer correlation.",
       "evidence": [
         "transfer timing and posting timing",
         "transfer errors and remote disconnect events",
         "producer-side dropped telemetry events",
         "configurable latency histograms",
-        "experimental multi-process metrics aggregation"
+        "experimental multi-process metrics aggregation",
+        "sampled sender/receiver transfer correlation via request ID, execution number and W3C traceparent"
       ],
-      "relevance": "Makes KV-cache and embedding transfer performance observable below the inference scheduler, potentially helping distinguish state transfer overhead from network or compute delay.",
-      "limitations": "Telemetry exporter maturity is separate from the released transfer library; event loss is possible and a transfer metric alone does not identify a WAN path, independent provider, inference task or causal relationship. Backend, exporter and measurement settings affect comparability.",
-      "last_checked": "2026-12-08",
+      "relevance": "Makes KV-cache and embedding transfer performance observable below the inference scheduler, potentially helping distinguish state transfer overhead from network or compute delay. This is concrete transfer-level evidence that can join the two endpoint observations, rather than only aggregate transfer counters.",
+      "limitations": "Telemetry exporter maturity is separate from the released transfer library; event loss is possible and a transfer metric alone does not identify a WAN path, independent provider, inference task or causal relationship. Backend, exporter and measurement settings affect comparability. The 1.6.0 release establishes sampled UCX correlation, not universal tracing for all backends or cross-operator policy; exporter maturity was documented as experimental in v1.5.2 and is not reclassified here. Task identity, WAN attribution, clock quality and permission to disclose still need separate evidence.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
           "title": "ai-dynamo/nixl v1.5.0 release",
@@ -1491,6 +1536,10 @@
         {
           "title": "Tagged telemetry documentation",
           "url": "https://github.com/ai-dynamo/nixl/blob/v1.5.2/docs/telemetry.md"
+        },
+        {
+          "title": "NIXL v1.6.0 release, 2026-12-11",
+          "url": "https://github.com/ai-dynamo/nixl/releases/tag/v1.6.0"
         }
       ]
     },
@@ -1500,8 +1549,8 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v0.5.9 (2026-12-02); rolling multiprocess documentation",
-      "status_notes": "KV-cache management layer for inference. Multiprocess documentation describes an EventBus supporting Prometheus metrics via OTel, optional OTel log forwarding and per-request timing spans. v0.5.9 switches the multiprocess default transport to gRPC, deprecates ZMQ, and carries effective chunk size through registration and integration.",
+      "version": "v0.5.9 (2026-12-02); v0.6.0rc2 pre-release (2026-12-16); rolling MP docs",
+      "status_notes": "KV-cache management layer for inference. Multiprocess documentation describes an EventBus supporting Prometheus metrics via OTel, optional OTel log forwarding and per-request timing spans. v0.5.9 switches the multiprocess default transport to gRPC, deprecates ZMQ, and carries effective chunk size through registration and integration. The v0.6.0rc2 pre-release corrects multiprocess reporting of skipped automatic prefix-cache blocks as load errors, updates NIXL concurrent-key slot handling, and adds changes to cache lookup/layout identity and pipeline-wide KV groups.",
       "evidence": [
         "cache efficiency and lifecycle metrics",
         "per-request cache latency spans",
@@ -1509,9 +1558,9 @@
         "chunk sizing and lookup context",
         "Prometheus metrics and optional OTel logs"
       ],
-      "relevance": "Exposes externalised cache/storage evidence as distinct from the inference engine, making state locality, retrieval delay and reuse relevant to placement and troubleshooting.",
-      "limitations": "Rolling documentation may describe features beyond the tagged release; availability depends on mode, backend and configuration. Changing chunk size and transport can affect comparisons. Cache presence or observed transfer is not proof of portable state or cross-operator authorisation.",
-      "last_checked": "2026-12-08",
+      "relevance": "Exposes externalised cache/storage evidence as distinct from the inference engine, making state locality, retrieval delay and reuse relevant to placement and troubleshooting. Pre-release fixes highlight how cache hit/error accounting and engine identity affect observed cache outcomes.",
+      "limitations": "Rolling documentation may describe features beyond the tagged release; availability depends on mode, backend and configuration. Changing chunk size and transport can affect comparisons. Cache presence or observed transfer is not proof of portable state or cross-operator authorisation. v0.6.0rc2 is pre-release evidence, not a production-readiness claim; v0.5.9 remains the established release baseline in this entry.",
+      "last_checked": "2026-12-21",
       "primary_sources": [
         {
           "title": "LMCache/LMCache v0.5.9 release",
@@ -1520,6 +1569,10 @@
         {
           "title": "Multiprocess observability documentation",
           "url": "https://docs.lmcache.ai/mp/observability/index.html"
+        },
+        {
+          "title": "LMCache v0.6.0rc2 pre-release, 2026-12-16",
+          "url": "https://github.com/LMCache/LMCache/releases/tag/v0.6.0rc2"
         }
       ]
     },
@@ -1634,6 +1687,101 @@
         {
           "title": "nProbe integration guide",
           "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html"
+        }
+      ]
+    },
+    {
+      "id": "agentgateway-observability",
+      "name": "agentgateway LLM, MCP and agent gateway observability",
+      "domain": "task-context",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v1.8.1 (2026-12-01); rolling observability documentation",
+      "status_notes": "Open-source proxy for LLM, MCP and A2A communication, with documented Prometheus metrics, OpenTelemetry/OTLP traces and structured access logs. The LLM/MCP observability guide describes token, latency, model/provider and MCP interaction context. v1.8.1 fixes telemetry shutdown ordering so gateway draining can still be recorded.",
+      "evidence": [
+        "gateway request timing and errors",
+        "LLM provider/model and token counts",
+        "time to first token and time per output token",
+        "MCP session/method/server context",
+        "OTLP traces and structured access logs"
+      ],
+      "relevance": "Adds an implemented boundary between agents, tools and inference providers, including service selection and request evidence that can be joined with endpoint and network observations.",
+      "limitations": "Gateway sees traffic traversing its own instance, not arbitrary remote execution or network paths. Rolling docs may exceed tagged functionality. Measurements, trace propagation and disclosure depend on policy and configuration; payload and identifiers can be sensitive. This is not a federated exchange standard.",
+      "last_checked": "2026-12-21",
+      "primary_sources": [
+        {
+          "title": "Official project repository",
+          "url": "https://github.com/agentgateway/agentgateway"
+        },
+        {
+          "title": "v1.8.1 release, 2026-12-01",
+          "url": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1"
+        },
+        {
+          "title": "Official observability documentation, rolling",
+          "url": "https://agentgateway.dev/docs/standalone/latest/documentation/observability/"
+        }
+      ]
+    },
+    {
+      "id": "mooncake-observability",
+      "name": "Mooncake Store and Transfer Engine observability",
+      "domain": "compute-network",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v0.3.14 (2026-11-03); rolling Store observability documentation",
+      "status_notes": "Distributed cache/store and data-transfer implementation. Release v0.3.14 expands transfer-engine Prometheus metrics, RDMA diagnostics and load-aware lane selection; rolling Store docs describe master and optional client-local metrics for request outcomes, cache capacity/eviction, client health and transfer outcomes.",
+      "evidence": [
+        "store capacity and eviction",
+        "master role and service health",
+        "client operation counts, bytes and latency",
+        "transfer outcomes and throughput",
+        "RDMA lifecycle diagnostics"
+      ],
+      "relevance": "Separates cache/storage control and transfer-engine evidence from model execution, helping distinguish cache allocation, eviction and data transfer limitations.",
+      "limitations": "Rolling documentation may exceed tagged release. Client and transfer collection require configuration. Metrics and lane choices do not establish end-to-end task correlation, independent provider portability, or WAN-path attribution; cache keys and topology require minimisation.",
+      "last_checked": "2026-12-21",
+      "primary_sources": [
+        {
+          "title": "Mooncake v0.3.14 release, 2026-11-03",
+          "url": "https://github.com/kvcache-ai/Mooncake/releases/tag/v0.3.14"
+        },
+        {
+          "title": "Rolling Store observability documentation",
+          "url": "https://github.com/kvcache-ai/Mooncake/blob/main/docs/source/getting_started/observability.md"
+        }
+      ]
+    },
+    {
+      "id": "phoenix-observability",
+      "name": "Arize Phoenix tracing and evaluation",
+      "domain": "task-context",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "arize-phoenix v23.2.0 (release notes dated 2026-12-18; published 2026-12-19); rolling docs",
+      "status_notes": "Open-source AI application observability and evaluation platform using OpenTelemetry/OpenInference instrumentation. Documents per-run agent/tool/model spans, conversation session grouping, evaluators and annotations, and reusing failed runs as dataset examples for experiments. Separate client and evaluator packages are independently versioned.",
+      "evidence": [
+        "agent run traces",
+        "LLM and tool spans",
+        "session relationships",
+        "evaluations and human annotations",
+        "failed-run examples and experiments"
+      ],
+      "relevance": "Demonstrates a deployable link between an execution trace and evidence about outcome quality; useful when comparing application symptoms with compute or network measurements.",
+      "limitations": "Evaluation scores are model-, dataset- and rubric-dependent, not a network SLA or independent causal proof. A collector has access only to exported evidence; prompts and responses may be sensitive. Not a cross-provider exchange standard.",
+      "last_checked": "2026-12-21",
+      "primary_sources": [
+        {
+          "title": "Phoenix official project repository",
+          "url": "https://github.com/Arize-ai/phoenix"
+        },
+        {
+          "title": "Phoenix release history",
+          "url": "https://github.com/Arize-ai/phoenix/releases"
+        },
+        {
+          "title": "Phoenix official documentation, rolling",
+          "url": "https://arize.com/docs/phoenix"
         }
       ]
     },
