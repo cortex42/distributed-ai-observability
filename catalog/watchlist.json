@@ -201,9 +201,15 @@
     {
       "id": "ietf-quality-of-outcome",
       "organisation": "IETF",
-      "url": "https://datatracker.ietf.org/doc/draft-ietf-ippm-qoo/",
-      "tracks": ["quality-of-outcome"],
-      "check_for": ["RFC publication", "metric or scoring semantics", "applicability or security change"]
+      "url": "https://datatracker.ietf.org/doc/rfc10084/",
+      "tracks": [
+        "quality-of-outcome"
+      ],
+      "check_for": [
+        "errata",
+        "superseding specifications",
+        "formal updates or implementation evidence"
+      ]
     },
     {
       "id": "ietf-distributed-inference-transport",
@@ -674,6 +680,84 @@
         "classification changes",
         "new releases",
         "privacy implications"
+      ]
+    },
+    {
+      "id": "agentgateway-releases",
+      "organisation": "agentgateway",
+      "url": "https://github.com/agentgateway/agentgateway/releases",
+      "tracks": [
+        "agentgateway-observability"
+      ],
+      "check_for": [
+        "release changes",
+        "trace and metrics semantics",
+        "routing or policy changes"
+      ]
+    },
+    {
+      "id": "agentgateway-observability-docs",
+      "organisation": "agentgateway",
+      "url": "https://agentgateway.dev/docs/standalone/latest/documentation/observability/",
+      "tracks": [
+        "agentgateway-observability"
+      ],
+      "check_for": [
+        "LLM and MCP signals",
+        "trace context",
+        "sensitive data controls"
+      ]
+    },
+    {
+      "id": "mooncake-releases",
+      "organisation": "Mooncake",
+      "url": "https://github.com/kvcache-ai/Mooncake/releases",
+      "tracks": [
+        "mooncake-observability"
+      ],
+      "check_for": [
+        "release changes",
+        "transfer and store evidence",
+        "metrics or routing changes"
+      ]
+    },
+    {
+      "id": "mooncake-observability-docs",
+      "organisation": "Mooncake",
+      "url": "https://github.com/kvcache-ai/Mooncake/blob/main/docs/source/getting_started/observability.md",
+      "tracks": [
+        "mooncake-observability"
+      ],
+      "check_for": [
+        "metric definitions",
+        "client and master coverage",
+        "transfer evidence"
+      ]
+    },
+    {
+      "id": "phoenix-releases",
+      "organisation": "Arize AI",
+      "url": "https://github.com/Arize-ai/phoenix/releases",
+      "tracks": [
+        "phoenix-observability"
+      ],
+      "check_for": [
+        "release changes",
+        "evaluator semantics",
+        "trace correlation and privacy"
+      ]
+    },
+    {
+      "id": "phoenix-docs",
+      "organisation": "Arize AI",
+      "url": "https://arize.com/docs/phoenix",
+      "tracks": [
+        "phoenix-observability"
+      ],
+      "check_for": [
+        "trace and session model",
+        "evaluation evidence",
+        "data minimisation"
       ]
     }
   ]
