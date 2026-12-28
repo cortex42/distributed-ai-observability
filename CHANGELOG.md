@@ -4,6 +4,13 @@ Material changes to the landscape and catalogue are recorded here. Routine scans
 
 ## Unreleased
 
+- Full weekly scan on 28 December 2026: reviewed all 89 baseline watchlist sources and all six discovery categories, catching up from the last fully covered watermark (9 November) while preserving changes already recovered in December. Updated 22 existing entries and added three gap-filling entries; unchanged entries keep their previous last_checked dates.
+- Recorded vLLM v0.36.0, Triton v2.76.0, SGLang v1.0.1, Dynamo v1.8.0, MCP Python SDK v2.4.1 and Phoenix v23.3.0, plus independently versioned OpenInference/Phoenix packages and unreleased GenAI semantics through 24 December. Tagged and rolling documentation are distinguished, including Triton histogram and sampling changes.
+- Updated BMP statistics -02, accountability -03, audit record -04 and companion corpus compatibility, AAC/OTel -02 with renamed capsule-evidence tooling, local-tool proof -02, execution evidence -04, binding -05 and ICON -05. Recorded partial AXES signature-profile progress and IronTrellis rc.4 concurrency, retry/refusal and timeout limitations. Existing maturity labels remain unchanged; individual drafts have no formal IETF standing.
+- Added established Volcano topology-aware placement and Langfuse export-stage masking, plus the individual pipeline/state telemetry YANG draft, to narrow topology, disclosure, timing and state-readiness gaps. These are retrospective discoveries, not newly released December systems, and do not establish cross-provider interoperability.
+- Clarified LMCache pull/push, sampling and event-loss semantics and Mooncake observed transfer outcomes/timeouts. Added retrospective ntopng v7.0 routing/flow and nDPI v6.0 classifier-runtime evidence, including the companion ntop note.
+- Added nine monitoring targets (98 total) and repaired the renamed capsule repository target. Retained explicit uncertainty about release scope, clocks, evidence loss, draft implementation, corpus compatibility and independent verification. FOX remains an unchanged working hypothesis.
+
 - Targeted manual recovery on 21 December 2026: updated OpenTelemetry core v1.46.0, OpenMetrics 2.0 rc2, QoO to Informational RFC 10084, OPSAWG Data Manifest -17, NIXL v1.6.0 sampled two-ended transfer tracing, and LMCache v0.6.0rc2 pre-release cache-accounting caveats.
 - Added agentgateway, Mooncake and Arize Phoenix as individually documented implementations; six authoritative monitoring sources added. Explicitly retained limits on cross-operator correlation, disclosure, state portability and outcome comparability. Partial coverage only; FOX remains unchanged.
 

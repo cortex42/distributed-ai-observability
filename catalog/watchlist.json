@@ -347,9 +347,18 @@
     {
       "id": "agent-action-capsule-emitter",
       "organisation": "Action State Group",
-      "url": "https://github.com/action-state-group/capsule-emit",
-      "tracks": ["agent-action-capsule-otel"],
-      "check_for": ["tagged release", "OpenTelemetry exporter behavior", "clear-versus-digest identifier policy", "conformance result", "independent deployment or interoperability evidence"]
+      "url": "https://github.com/action-state-group/capsule-evidence",
+      "tracks": [
+        "agent-action-capsule-otel"
+      ],
+      "check_for": [
+        "tagged release",
+        "OpenTelemetry exporter behavior",
+        "clear-versus-digest identifier policy",
+        "conformance result",
+        "independent deployment or interoperability evidence",
+        "repository rename and compatibility"
+      ]
     },
     {
       "id": "agent-evidence-vector-releases",
@@ -758,6 +767,116 @@
         "trace and session model",
         "evaluation evidence",
         "data minimisation"
+      ]
+    },
+    {
+      "id": "mcp-python-sdk-releases",
+      "organisation": "Model Context Protocol",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases",
+      "tracks": [
+        "mcp-trace-context"
+      ],
+      "check_for": [
+        "span and error semantics",
+        "compatibility and bounded logging"
+      ]
+    },
+    {
+      "id": "triton-server-releases",
+      "organisation": "NVIDIA Triton",
+      "url": "https://github.com/triton-inference-server/server/releases",
+      "tracks": [
+        "triton-observability"
+      ],
+      "check_for": [
+        "released metrics and trace behavior",
+        "sampling and compatibility"
+      ]
+    },
+    {
+      "id": "capsule-evidence-releases",
+      "organisation": "Action State Group",
+      "url": "https://github.com/action-state-group/capsule-evidence/releases",
+      "tracks": [
+        "agent-action-capsule-otel"
+      ],
+      "check_for": [
+        "record and request compatibility",
+        "verification scope",
+        "Collector and trace correlation"
+      ]
+    },
+    {
+      "id": "volcano-releases",
+      "organisation": "Volcano",
+      "url": "https://github.com/volcano-sh/volcano/releases",
+      "tracks": [
+        "volcano-topology-placement"
+      ],
+      "check_for": [
+        "topology and placement",
+        "scheduler evidence"
+      ]
+    },
+    {
+      "id": "volcano-hypernode-design",
+      "organisation": "Volcano",
+      "url": "https://github.com/volcano-sh/volcano/blob/master/docs/design/hypernode-controller-standalone.md",
+      "tracks": [
+        "volcano-topology-placement"
+      ],
+      "check_for": [
+        "topology discovery",
+        "placement input and freshness"
+      ]
+    },
+    {
+      "id": "ietf-pipeline-state-telemetry-yang",
+      "organisation": "IETF Datatracker",
+      "url": "https://datatracker.ietf.org/doc/draft-li-opsawg-pipeline-telemetry-yang/",
+      "tracks": [
+        "pipeline-state-telemetry-yang"
+      ],
+      "check_for": [
+        "revision and status",
+        "timing and state semantics",
+        "implementation evidence"
+      ]
+    },
+    {
+      "id": "langfuse-python-releases",
+      "organisation": "Langfuse",
+      "url": "https://github.com/langfuse/langfuse-python/releases",
+      "tracks": [
+        "langfuse-observability"
+      ],
+      "check_for": [
+        "export and masking behavior",
+        "sampling and compatibility"
+      ]
+    },
+    {
+      "id": "langfuse-python-export-controls",
+      "organisation": "Langfuse",
+      "url": "https://github.com/langfuse/langfuse-python/blob/main/langfuse/_client/client.py",
+      "tracks": [
+        "langfuse-observability"
+      ],
+      "check_for": [
+        "masking order and failure handling",
+        "sampling and third-party spans"
+      ]
+    },
+    {
+      "id": "mooncake-transfer-metrics",
+      "organisation": "Mooncake",
+      "url": "https://github.com/kvcache-ai/Mooncake/blob/main/docs/source/design/transfer-engine/index.md",
+      "tracks": [
+        "mooncake-observability"
+      ],
+      "check_for": [
+        "transfer outcome and latency semantics",
+        "timeout and buffer lifetime"
       ]
     }
   ]

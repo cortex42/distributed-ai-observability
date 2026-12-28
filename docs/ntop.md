@@ -1,6 +1,6 @@
 # ntop observability stack
 
-Checked: **2026-09-10**
+Checked: **2026-12-28**
 
 Status: **Implementation evidence / production network-observability tooling**
 
@@ -28,11 +28,15 @@ For FOX-style use, nProbe is interesting because it can sit close to a participa
 
 ntopng provides traffic analytics, flow visibility, application/protocol views, alerts, and time-series analysis. In 2026 ntop documented high-resolution time-series support intended to preserve short-lived traffic variation that can disappear in coarser five-minute aggregates.
 
+[ntopng v7.0](https://github.com/ntop/ntopng/releases/tag/7.0), released **22 September 2026**, adds BGP/BMP views, prefix-change alerts, routing context for live and historical flows, and ClickHouse high-resolution series. Availability depends on edition, backend and the supplied routing/flow data. This is retrospective coverage of an established release.
+
 That is directly relevant to distributed inference troubleshooting: a short congestion event may affect a handful of latency-sensitive AI tasks while remaining nearly invisible in coarse operational averages.
 
 ### nDPI
 
 nDPI is ntop's deep-packet-inspection and traffic-classification library. It can enrich network observations with application/protocol classification rather than leaving the evidence as only addresses, ports, and counters.
+
+[nDPI v6.0](https://github.com/ntop/nDPI/releases/tag/6.0), released **28 August 2026**, adds USDT runtime probes and loadable dissectors. These expose classifier execution but do not establish classification correctness or attribution to an AI task; this is retrospective release coverage.
 
 This can improve correlation quality, but application classification also raises privacy, commercial-sensitivity, and disclosure-policy questions. A cross-domain exchange should therefore share only explicitly authorised derived evidence, not unrestricted DPI output.
 
