@@ -110,8 +110,8 @@
       "domain": "inference",
       "type": "semantic-conventions",
       "maturity": "experimental",
-      "version": "v0.1.0 (2026-11-21); core semantic conventions v1.45.0",
-      "status_notes": "First standalone tagged GenAI semantic-convention release, v0.1.0, published 2026-11-21 and dependent on core v1.45.0. The release includes the previously tracked workflow/agent, tool, retrieval, A2A/delegation, usage, content, latency, error and context changes. Tagged generative-client span documentation still labels the conventions Development, including the streaming-resume cursor and response lifecycle status; a versioned release is not a stability promotion.",
+      "version": "v0.1.0 (2026-11-21); unreleased main 56cac97c (2026-12-24)",
+      "status_notes": "Release v0.1.0 remains Development. Main changes MCP tool errors to _OTHER, client span kinds, service-tier attributes, duration buckets and content capture. Tool results become value/parts objects; streaming usage includes partial counts once at stream end. Cached-response and fetch-response rules distinguish delivery from new generation; internal-agent totals exclude sub-agents and drop model-generation parameters.",
       "evidence": [
         "GenAI and A2A client and server spans",
         "caller-owned delegation and handoff type",
@@ -139,11 +139,14 @@
         "logical inference-call counts",
         "streamed-response resume cursor",
         "provider response lifecycle status",
-        "versioned GenAI schema baseline"
+        "versioned GenAI schema baseline",
+        "cached-response distinction",
+        "partial streaming usage",
+        "direct-invocation totals"
       ],
       "relevance": "Improves persistent-agent, A2A, delegation, retrieval, real-time-session, tool-to-conversation, exception, latency, and payload correlation. Dedicated remote-agent and retrieval durations help separate orchestration delay from inference and network-visible request time.",
-      "limitations": "Versioned development-stage conventions, not a stable cross-provider contract. Breaking migrations include workflow/agent names, operation timing and token/cache fields. A2A and transfer fields do not authenticate identity or delegation authority; omission does not prove zero activity; captured content, identifiers, and resume cursors require data minimisation and disclosure policy. No convention coordinates cross-domain retention or proves outcome truth.",
-      "last_checked": "2026-12-08",
+      "limitations": "Main changes are unreleased. The MCP Python SDK still documents tool_error. Consumers need explicit schema versions; content and references require disclosure controls. Semantic alignment does not prove complete capture, authority or outcomes.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "OpenTelemetry GenAI Semantic Conventions repository",
@@ -280,6 +283,10 @@
         {
           "title": "Tagged v0.1.0 GenAI client span conventions (Development)",
           "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/v0.1.0/docs/gen-ai/gen-ai-spans.md"
+        },
+        {
+          "title": "Pinned GenAI changes, 2026-12-24",
+          "url": "https://github.com/open-telemetry/semantic-conventions-genai/tree/56cac97c800e7b669d0328098cf036583083690d/changelog.d"
         }
       ]
     },
@@ -289,12 +296,23 @@
       "domain": "task-context",
       "type": "protocol-feature",
       "maturity": "standard",
-      "version": "Published 2026-07-28 specification; SEP-414 Final; Python SDK v2.3.0",
-      "status_notes": "The MCP project released the 2026-07-28 specification on 2026-07-28, and its versioning page identifies that version as current and ready for use. SEP-414 remains Final and documents W3C trace context and baggage in JSON-RPC _meta. The official Python SDK v2.3.0, released 2026-10-02, records peer JSON-RPC error responses on client OpenTelemetry spans with ERROR status, error.type, and rpc.response.status_code while leaving successful requests UNSET.",
-      "evidence": ["traceparent", "tracestate", "baggage", "MCP method", "protocol version", "tool and prompt names", "JSON-RPC error code and client-span status"],
+      "version": "Published 2026-07-28 specification; SEP-414 Final; Python SDK v2.4.1 (2026-12-21)",
+      "status_notes": "Specification and carrier maturity are unchanged. SDK v2.4.0 (18 December) marks isError tool results on client spans, adds provisional middleware and transport-failure classes, and permits keeping clients across network errors. Handler errors now use HTTP 200 in the current protocol. v2.4.1 bounds JSON decoding, elicitation lists and formatted logs.",
+      "evidence": [
+        "traceparent",
+        "tracestate",
+        "baggage",
+        "MCP method",
+        "protocol version",
+        "tool and prompt names",
+        "JSON-RPC error code and client-span status",
+        "tool-result versus HTTP errors",
+        "transport failure classes",
+        "bounded logs"
+      ],
       "relevance": "Provides a protocol-defined carrier for following agent-to-tool requests across MCP clients, servers, and gateways; the tagged Python SDK additionally makes protocol-error outcomes visible on the correlated client span.",
-      "limitations": "Published MCP project specification, not an IETF or W3C standard. SEP-414 defines conventions without requiring every implementation to propagate or emit them; SDK coverage and API stability vary. The v2.3.0 error-span behavior is Python-SDK-specific, and automatic discovery against a legacy server can intentionally produce one ERROR probe span when server/discover is unsupported. Correlation and error metadata still need trust-boundary, cardinality, and data-minimisation policy.",
-      "last_checked": "2026-10-05",
+      "limitations": "Project specification, not IETF/W3C endorsement. Middleware is provisional; SDK 2.4 requires Python 3.11+. HTTP status alone is not tool success; retries are not exactly-once execution. Log truncation and optional exporters limit evidence; SDK tool_error differs from GenAI main.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "MCP 2026-07-28 specification changelog",
@@ -323,6 +341,14 @@
         {
           "title": "Official MCP release announcement, published 2026-07-28",
           "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/7c046ffbbce305afb84842439f5694f46da797c6/blog/content/posts/2026-07-28-spec-ga/index.md"
+        },
+        {
+          "title": "Python SDK v2.4.0, 2026-12-18",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
+        },
+        {
+          "title": "Python SDK v2.4.1, 2026-12-21",
+          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1"
         }
       ]
     },
@@ -374,8 +400,8 @@
       "domain": "inference",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v0.35.0 (2026-12-08); v0.34.0 (2026-11-16)",
-      "status_notes": "GitHub published a non-prerelease release named v0.33.0 on 2026-11-02, but its tag is v0.33.0rc3; this catalogue records the inconsistency rather than silently treating the tag as final. The release adds Mooncake Prometheus metrics, custom Rust-frontend histogram buckets, per-request Rust-frontend metrics, streaming kv_transfer_params, dynamic profiler options, HTTP 503 while generation is paused, and watchdog stack dumps, alongside substantial KV-transfer, offload, and fault-tolerance changes. The non-prerelease v0.34.0 introduces extensible KV cache by default (sized after warmup), opt-in cache-aware admission, NIXL push mode and asynchronous KV-load controls. Non-prerelease v0.35.0 adds time_to_first_content_token_ms to per-request metrics, /health_generate generation readiness, optional GPU timing/workload iteration snapshots, encoder cache events, CPU KV chunk eviction metrics, Rust frontend OffloadingConnector/preemption metrics, and request recomputation after recovery.",
+      "version": "v0.36.0 (2026-12-25)",
+      "status_notes": "v0.36.0 adds CPU cache resident/retained/hint/drop metrics, Rust-frontend metrics for HiSparse, HF3FS, KVCR secondary tiers, dropped offload chunks, rendering and process state, and gRPC KV-cache event streaming. These extend the tracked v0.35.0 first-content timing, readiness and recovery evidence.",
       "evidence": [
         "queue time",
         "time to first token",
@@ -413,11 +439,14 @@
         "encoder cache events",
         "CPU KV chunk eviction metrics",
         "Rust frontend offload and preemption metrics",
-        "cache-aware admission and request recomputation after recovery"
+        "cache-aware admission and request recomputation after recovery",
+        "CPU cache residency and dropped chunks",
+        "render duration",
+        "gRPC KV-cache events"
       ],
       "relevance": "Separates inference queue, execution, cache-transfer, frontend, and failure behavior that otherwise appears as one request time. The release expands deployable per-request and KV-transfer evidence, while watchdog dumps improve diagnosis of stuck engines.",
-      "limitations": "The earlier v0.33.0rc3 tag conflict remains historical. v0.34.0 changes default block size and cache sizing, so comparable cache measurements require version/configuration context. v0.35.0 per-request metrics and optional logging are deployment- and frontend-dependent; readiness is not a service-level guarantee and first-content timing is not necessarily first-token timing. Cache/transfer signals do not establish cross-provider state portability. Profiling, logs, timing and cache evidence can expose workload and implementation details.",
-      "last_checked": "2026-12-08",
+      "limitations": "Signals depend on frontend, backend and configuration. Per-request timing adds CPU overhead; first content differs from first token, and acceptance metrics remain experimental. Cache evidence does not establish state portability or cross-provider lineage. The v0.33.0/rc3 naming conflict remains historical.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "vLLM metrics and OpenTelemetry tracing",
@@ -462,6 +491,10 @@
         {
           "title": "vllm-project/vllm v0.35.0 release",
           "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        },
+        {
+          "title": "vLLM v0.36.0, 2026-12-25",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
         }
       ]
     },
@@ -471,12 +504,20 @@
       "domain": "inference",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "Rolling product documentation",
-      "status_notes": "Provides Prometheus request/GPU/cache metrics and per-request tracing using Triton or OpenTelemetry modes.",
-      "evidence": ["request counts", "request durations", "GPU metrics", "cache metrics", "per-request trace timestamps"],
+      "version": "v2.76.0 (2026-12-22); tagged metrics guide",
+      "status_notes": "v2.76.0 releases lock-free simplified latency histograms and configurable OpenTelemetry sampling, and fixes shared-metric lifetime during reload. Tagged metrics describe configurable latency detail, cache exclusions and bounded bucket precision. Native scheduler and asynchronous backend queues remain distinct.",
+      "evidence": [
+        "request counts",
+        "request durations",
+        "GPU metrics",
+        "cache metrics",
+        "per-request trace timestamps",
+        "lock-free latency histograms",
+        "configurable OTel sampling"
+      ],
       "relevance": "Provides inference and accelerator evidence that can be correlated with task and network observations.",
-      "limitations": "Telemetry configuration, naming, sampling, retention, and visibility are deployment-specific.",
-      "last_checked": "2026-08-13",
+      "limitations": "Tagged and rolling guides can differ. Bucket configuration and cache exclusions affect comparison. Native traces use a steady clock, OTel wall time; sampling does not guarantee complete cross-provider evidence.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "Triton metrics",
@@ -485,6 +526,14 @@
         {
           "title": "Triton server trace",
           "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/trace.html"
+        },
+        {
+          "title": "Triton v2.76.0, 2026-12-22",
+          "url": "https://github.com/triton-inference-server/server/releases/tag/v2.76.0"
+        },
+        {
+          "title": "Tagged Triton metrics",
+          "url": "https://github.com/triton-inference-server/server/blob/v2.76.0/docs/user_guide/metrics.md"
         }
       ]
     },
@@ -939,15 +988,21 @@
       "domain": "flow-routing",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-ietf-grow-bmp-stats-informational-tlv-01",
-      "status_notes": "IETF GROW working-group draft revised 2026-09-11. Revision -01 changes the proposed wire layout with measurement-window duration, sample count, and microsecond-resolution extrema timestamps; it adds percentile entries and constrains interpretation to gauge statistics.",
-      "evidence": ["measurement window", "sample count", "minimum and maximum with timestamps", "snapshot, mean, median, and percentile statistics"],
+      "version": "draft-ietf-grow-bmp-stats-informational-tlv-02",
+      "status_notes": "GROW revision -02, 16 November 2026, adds optional AFI/SAFI fields controlled by the A flag. Receivers use that flag even for unknown statistic types, validate lengths and join statistics by type and address-family scope rather than ordering.",
+      "evidence": [
+        "measurement window",
+        "sample count",
+        "minimum and maximum with timestamps",
+        "snapshot, mean, median, and percentile statistics",
+        "AFI/SAFI-qualified statistics"
+      ],
       "relevance": "Can preserve short routing-state excursions between exports and make statistical comparison assumptions explicit.",
-      "limitations": "Not an RFC; incompatible draft wire changes and no implementation evidence found. Comparisons require compatible collection settings; the draft does not export collection methodology or mandate a percentile algorithm. Unsigned exporter assertions and sensitive router dynamics require integrity, access, and disclosure controls.",
-      "last_checked": "2026-09-21",
+      "limitations": "Working-group draft, not an RFC. Sampling strategies and windows still require context; parser compatibility does not establish deployment or task correlation.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "BMP Statistics Information TLV, revision -01 dated 2026-09-11",
+          "title": "BMP Statistics Information TLV, draft-ietf-grow-bmp-stats-informational-tlv-02",
           "url": "https://datatracker.ietf.org/doc/draft-ietf-grow-bmp-stats-informational-tlv/"
         }
       ]
@@ -1004,15 +1059,26 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-sato-agent-accountability-refarch-01",
-      "status_notes": "Individual Internet-Draft revision -01 dated 2026-09-21; it has no formal IETF standing. The revision adds confirmation windows, live parent-credential revalidation, explicit producer-unavailability policy, independently observed effects, audience binding, a separately redactable content container, and a sixth verification check, while expanding security and completeness gaps.",
-      "evidence": ["dispatch versus independently observed effect", "confirmation window", "signed log commitments and external registration", "cross-principal correlation", "audience-bound audit records", "redactable content container", "verified, accepted, bound, existence, coverage, and ordering checks", "producer failure and out-of-band anomaly handling"],
+      "version": "draft-sato-agent-accountability-refarch-03",
+      "status_notes": "Individual -03, 11 December 2026, has no formal IETF standing. Cumulative limits follow an originating grant across sessions and delegated agents; automatic credential reissue does not reset them. Accountable roles differ from confirming persons. Dispatch evidence identifies authority-status source and freshness.",
+      "evidence": [
+        "dispatch versus independently observed effect",
+        "confirmation window",
+        "signed log commitments and external registration",
+        "cross-principal correlation",
+        "audience-bound audit records",
+        "redactable content container",
+        "verified, accepted, bound, existence, coverage, and ordering checks",
+        "producer failure and out-of-band anomaly handling",
+        "originating-grant cumulative bounds",
+        "dispatch status provenance"
+      ],
       "relevance": "Addresses the trust, integrity, and recipient-disclosure gaps in post-hoc cross-organisational evidence.",
-      "limitations": "Reference architecture, not a deployed exchange protocol or real-time authorisation mechanism. The author reports informal sample-code testing, but no published implementation, formal model, or interoperability evidence was found. Revision -01 explicitly leaves declared-scope evasion, tail truncation and same-length forks, confirmation-window sizing, human-authority bootstrapping, observer compromise, denial of service, and formal verification unresolved. Signatures still cannot establish completeness or outcome truth.",
-      "last_checked": "2026-09-28",
+      "limitations": "Post-hoc detection is not enforcement. Authoritative totals across trust domains remain unresolved; records do not prove complete capture or independent observation.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "AI Audit Reference Architecture for Post-Hoc Agent Accountability, revision -01 dated 2026-09-21",
+          "title": "AI Audit Reference Architecture for Post-Hoc Agent Accountability, draft-sato-agent-accountability-refarch-03",
           "url": "https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/"
         }
       ]
@@ -1023,19 +1089,42 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-gilda-audit-agent-audit-record-03; agent-evidence-vectors v0.36.3; jcs-admit 0.1.1",
-      "status_notes": "Replacement individual Internet-Draft revision -03 was posted 2026-10-29 with no formal IETF standing. Revisions -01 through -03 add consumption-state and limit tracking, an operation key for retry identity, freshness and value-consistency checks, optional sequence/gap/duplicate detection, fixed predicate URIs, retained-permit timing, explicit clock-skew and empty-tree values, and OpenTimestamps ordering and outage handling. Revision -03 extends a v2 predicate with principal-standing-source while leaving v1 unchanged. The companion corpus reached 141 audit-record cases in v0.28.0; v0.31.0 adds stricter readers, reject cases for unreached paths, and bounded-absence material. jcs-admit 0.1.1 on 2026-11-02 bundles DSSE 0.1.6 so signature failures report NoValidSignature rather than a threshold shortfall. Agent-evidence-vectors v0.36.3 was published 2026-11-08. Since v0.31.0 it adds registry-wide manifest counts, connector-scope, monitor-coverage, propagation-step, evidence-state, signature-coverage, containment-journal, principal-standing, authenticated-principal, data-subject, and decision-client failure-mode corpora; it also adds stricter readers and broader multi-platform reader evidence.",
-      "evidence": ["canonical signed audit record", "agent, delegation, resource, and request binding", "authorization decision and observed effect", "evaluation-input identity, value, and freshness", "consumption state and limit tracking", "retry operation key", "optional sequence, gap, and duplicate findings", "human oversight and actor records", "signed-record digest linkage", "anchor and OpenTimestamps ordering", "agree, disagree, not-exercised, and indeterminate outcomes", "correlation scope and time basis", "observation vantage and field-evidence partition", "remediation timing", "141-case audit corpus at v0.28.0", "Go and Python reference verifiers", "signed corpus digest list", "registry-wide corpus counts", "connector-scope and monitor-coverage records", "propagation-step and containment-journal corpora", "signature-coverage and evidence-state checks", "authenticated-principal and data-subject audit cases"],
-      "relevance": "Supplies a concrete candidate record and verification algorithm for correlating authorization decisions with observed effects. The v0.36.3 corpus materially broadens executable checks for coverage, propagation, containment, principal standing, data subjects, and client failure modes, but does not change the draft's formal status.",
-      "limitations": "Individual proposal with no working-group adoption, IETF consensus, independent interoperability result, or proof that the companion verifiers are complete; Datatracker lists three related IPR disclosures. The replacement and subsequent revisions require consumers to track evolving predicate versions, record fields, and corpus identifiers. The predicate registry and companion corpus are author-controlled and unregistered with IANA. A claimed observation vantage, principal standing, or human actor is not self-proving; a producer can omit whole records, and a valid signature, sequence, or anchor does not prove completeness or external truth. Identifiers, paths, oversight records, and timing can disclose sensitive activity.",
-      "last_checked": "2026-11-09",
+      "version": "draft-gilda-audit-agent-audit-record-04; vectors v0.41.0; jcs-admit v0.1.5",
+      "status_notes": "Individual -04 (19 November) has no formal IETF standing. It tightens lexical-integer, Statement and operation-key requirements and separates offline evidence from live authority. Vectors v0.41.0 (6 December) spans 110 corpus manifests; v0.40.0 restores FR2/PS1b verdicts to v0.38.0. jcs-admit v0.1.5 was released 5 December.",
+      "evidence": [
+        "canonical signed audit record",
+        "agent, delegation, resource, and request binding",
+        "authorization decision and observed effect",
+        "evaluation-input identity, value, and freshness",
+        "consumption state and limit tracking",
+        "retry operation key",
+        "optional sequence, gap, and duplicate findings",
+        "human oversight and actor records",
+        "signed-record digest linkage",
+        "anchor and OpenTimestamps ordering",
+        "agree, disagree, not-exercised, and indeterminate outcomes",
+        "correlation scope and time basis",
+        "observation vantage and field-evidence partition",
+        "remediation timing",
+        "141-case audit corpus at v0.28.0",
+        "Go and Python reference verifiers",
+        "signed corpus digest list",
+        "registry-wide corpus counts",
+        "connector-scope and monitor-coverage records",
+        "propagation-step and containment-journal corpora",
+        "signature-coverage and evidence-state checks",
+        "authenticated-principal and data-subject audit cases"
+      ],
+      "relevance": "Supplies a candidate record and executable corpus for correlating authorization decisions with observed effects. Current corpus contracts and verdict compatibility must be pinned together; implementation progress does not change the draft's formal status.",
+      "limitations": "Pin corpus contracts, parser versions and verdicts together. The predicate registry is author-controlled, not IANA. Passing examples does not establish whole-system conformance, capture completeness or independent cross-provider verification.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "An Audit Record Format for AI Agent Authorization Decisions, revision -03, 2026-10-29",
+          "title": "Audit Record Format for AI Agent Authorization Decisions, draft-gilda-audit-agent-audit-record-04",
           "url": "https://datatracker.ietf.org/doc/draft-gilda-audit-agent-audit-record/"
         },
         {
-          "title": "Document history through revision -03",
+          "title": "Audit-record document history through revision -04",
           "url": "https://datatracker.ietf.org/doc/draft-gilda-audit-agent-audit-record/history/"
         },
         {
@@ -1057,6 +1146,18 @@
         {
           "title": "Agent evidence vectors v0.36.3 release, 2026-11-08",
           "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.36.3"
+        },
+        {
+          "title": "Vectors v0.41.0, 2026-12-06",
+          "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.41.0"
+        },
+        {
+          "title": "Verdict compatibility v0.40.0, 2026-12-04",
+          "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.40.0"
+        },
+        {
+          "title": "jcs-admit v0.1.5, 2026-12-05",
+          "url": "https://github.com/probityai/agent-evidence-vectors/releases/tag/jcs-admit-v0.1.5"
         }
       ]
     },
@@ -1066,15 +1167,27 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-palanisamy-scitt-aac-otel-00; capsule-emit Python v0.15.0, Rust v0.0.11, Go v0.4.0, artifact crate v0.0.3",
-      "status_notes": "The individual Internet-Draft remains revision -00 with no formal IETF standing. It defines the namespaced org.agentactioncapsule.otel payload block and advisory aac.capsule_id reverse join. capsule-emit Python 0.14.0 added a storage-free producing API with cross-language byte fixtures, artifact-store indexing, and witness registration times; 0.14.1 aligned store-backed ledgers with Rust; and 0.15.0 refuses new capsule records to flat ledgers while preserving reads, migration, and existing-ledger checkpoint, witness, and disclosure updates. Rust 0.0.10/0.0.11 moved to compatible checkpointed-local-log and Agent Action Capsule versions and retained cross-language fixtures. Go v0.4.0 was published 2026-11-06 with a breaking pre-1.0 artifact-store change and a CanonicalizeForDigest helper that converts decoded JSON numbers to RFC 8785 decimal strings while leaving DigestJSON strict. The artifact crate reached v0.0.3 on 2026-11-09; its release notes provide no detail beyond the changelog reference.",
-      "evidence": ["trace ID and span ID or their deployment-policy digests", "parent span ID and trace flags", "digest-only tracestate", "allow-listed resource attributes", "allow-listed OpenTelemetry GenAI attributes with pinned semantic-convention source", "advisory aac.capsule_id reverse join", "backfilled-versus-contemporaneous provenance", "positive and must-fail vectors"],
-      "relevance": "Proposes a two-way join between OpenTelemetry traces and signed, content-addressed agent-action evidence. The tagged Go canonicalization helper and cross-language artifact-store work improve deployability and digest consistency of base capsules.",
-      "limitations": "Individual proposal with no working-group adoption, formal IETF standing, interoperability result, or OpenTelemetry registry acceptance. The tagged emitters and fixtures validate base Agent Action Capsules, not this extension's namespaced payload or reverse-join semantics, and the base profile still has not standardised placement. Python 0.15.0 is a breaking storage transition: new capsule records cannot be written to a flat ledger, so producers must migrate to a store directory; limited checkpoint, witness, and disclosure updates to existing flat ledgers continue. The block is informational to verification and does not prove the action occurred; a same-producer span is not independent corroboration. Trace and span identifiers can be lookup keys into user-bearing systems. Tier-2 conformance-registry structure remains unsettled. Go v0.4.0 is pre-1.0 and explicitly includes breaking artifact-store changes; the artifact-crate release does not document its delta in the release body. These tagged base-library changes still do not validate the draft extension.",
-      "last_checked": "2026-11-09",
+      "version": "draft-palanisamy-scitt-aac-otel-02 (2026-12-26); Python v0.27.0 / capsulectl v0.1.28 (2026-12-27)",
+      "status_notes": "Individual -02 has no formal IETF standing. Allow-list conditions become deployment obligations; conditional fields are cleartext or omitted. Reported implementation adds Collector export, reverse references and joins but retains a Python tracestate gap. The renamed capsule-evidence Python v0.27.0 qualifies older-checkpoint coverage; capsulectl v0.1.28 uses evidence-interop/3 and corrects verification overclaims.",
+      "evidence": [
+        "trace ID and span ID or their deployment-policy digests",
+        "parent span ID and trace flags",
+        "digest-only tracestate",
+        "allow-listed resource attributes",
+        "allow-listed OpenTelemetry GenAI attributes with pinned semantic-convention source",
+        "advisory aac.capsule_id reverse join",
+        "backfilled-versus-contemporaneous provenance",
+        "positive and must-fail vectors",
+        "collector/action provenance",
+        "explicit unchecked coverage",
+        "Evidence Request compatibility"
+      ],
+      "relevance": "Proposes a two-way join between OpenTelemetry traces and signed, content-addressed action records. Collector export and cross-language tooling narrow deployability gaps while explicit checkpoint and request-format limits constrain what a verifier can conclude.",
+      "limitations": "Library releases do not establish complete extension conformance. Older logs remain readable but cannot answer new-format Evidence Requests; CLI/plugins need coordinated upgrades. VALID may not establish coverage or log position. Collector/backfilled records do not prove execution; identifiers and references require disclosure controls.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "OpenTelemetry Correlation Extension for Agent Action Capsules, revision -00",
+          "title": "OpenTelemetry Correlation Extension for Agent Action Capsules, draft-palanisamy-scitt-aac-otel-02 (2026-12-26)",
           "url": "https://datatracker.ietf.org/doc/draft-palanisamy-scitt-aac-otel/"
         },
         {
@@ -1082,8 +1195,8 @@
           "url": "https://datatracker.ietf.org/doc/draft-mih-scitt-agent-action-capsule/"
         },
         {
-          "title": "capsule-emit reference emitter repository",
-          "url": "https://github.com/action-state-group/capsule-emit"
+          "title": "capsule-evidence reference repository (renamed from capsule-emit)",
+          "url": "https://github.com/action-state-group/capsule-evidence"
         },
         {
           "title": "capsule-emit Python v0.14.1 release with cross-language store-backed ledger fixtures, 2026-11-01",
@@ -1108,6 +1221,18 @@
         {
           "title": "capsule-emit artifact crate v0.0.3 release, 2026-11-09",
           "url": "https://github.com/action-state-group/capsule-emit/releases/tag/crates/capsule-emit-artifact-v0.0.3"
+        },
+        {
+          "title": "Python v0.27.0, 2026-12-27",
+          "url": "https://github.com/action-state-group/capsule-evidence/releases/tag/python/v0.27.0"
+        },
+        {
+          "title": "Tagged compatibility notes",
+          "url": "https://github.com/action-state-group/capsule-evidence/blob/python/v0.27.0/CHANGELOG.md"
+        },
+        {
+          "title": "capsulectl v0.1.28, 2026-12-27",
+          "url": "https://github.com/action-state-group/capsule-evidence/releases/tag/capsulectl/v0.1.28"
         }
       ]
     },
@@ -1117,15 +1242,25 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-lee-wimse-local-tool-call-proof-01",
-      "status_notes": "Individual Internet-Draft dated 2026-10-12 with no formal IETF standing. It proposes a Call Authority that evaluates policy and issues short-lived, single-use proofs bound to a JSON Canonicalization Scheme and SHA-256 digest of an MCP tools/call method, tool name, and arguments for verification at the tool server.",
-      "evidence": ["canonical tool-action digest", "short-lived single-use authorization proof", "policy-decision identifier", "subject and audience binding", "MCP stdio tools/call binding", "tool-server verification result"],
+      "version": "draft-lee-wimse-local-tool-call-proof-02",
+      "status_notes": "Individual -02 is dated 15 December 2026 (Datatracker update 14 December), with no formal IETF standing. Proofs bind the target server and action. Verification/execution records join by proof reference and attempt number; authorized invocations whose start was unobserved remain distinct from executed or rejected outcomes.",
+      "evidence": [
+        "canonical tool-action digest",
+        "short-lived single-use authorization proof",
+        "policy-decision identifier",
+        "subject and audience binding",
+        "MCP stdio tools/call binding",
+        "tool-server verification result",
+        "target-server binding",
+        "proof/attempt linkage",
+        "start-unobserved outcome"
+      ],
       "relevance": "Introduces a concrete candidate for binding a local tool invocation to a prior authorization decision without embedding the full arguments in the proof, narrowing the local tool-policy and auditable-decision gaps.",
-      "limitations": "Early individual proposal with no formal IETF standing, working-group adoption, implementation, interoperability result, trace binding, IANA registry, or finished reference repository; its implementation section says development is in progress and the repository is TBD. The Call Authority becomes a trust and availability dependency. Digest-bound arguments may be guessable, proof formats are profiles rather than fixed here, and the current MCP binding covers only tools/call.",
-      "last_checked": "2026-10-12",
+      "limitations": "Implementation remains in development with repository TBD; no established interoperability. A consumed proof or lost response does not prove execution. Resource state can change after issuance; MCP binding remains tools/call-only.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "Per-Call Proof for Local Tool Invocation by AI Agents, revision -01",
+          "title": "Per-Call Proof for Local Tool Invocation by AI Agents, draft-lee-wimse-local-tool-call-proof-02",
           "url": "https://datatracker.ietf.org/doc/draft-lee-wimse-local-tool-call-proof/"
         }
       ]
@@ -1174,15 +1309,29 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-thaha-scitt-agent-execution-evidence-02",
-      "status_notes": "Individual Internet-Draft revision -02 was posted 2026-11-01 with no formal IETF standing and intended Standards Track status. It adds call digests over method, path, query, and content; egress-host evidence; replay refusal; and status-check time. Revision -02 aligns delegation with the RFC 8693 actor chain: access control uses the current top-level token claims and actor, while prior actors are checked for consistency and retained as issuer-asserted audit history rather than admission inputs or proof of authority.",
-      "evidence": ["agent identity and capability statement", "assessment and supervised-status binding", "method, path, query, and content call digest", "per-call hash-chained execution records", "egress host and replay refusal", "receiver admission decision", "current actor plus prior-actor audit chain", "cross-operator record linkage", "status-check time", "offline verification bundle", "tasks, refusals, approvals, and decision points"],
-      "relevance": "Proposes an integrity-preserving evidence layer spanning agent admission, every-call execution, replay detection, and cross-operator verification. Revision -02 materially separates current admission authority from potentially incomplete prior-actor history.",
-      "limitations": "Individual proposal with no working-group adoption, IETF consensus, conforming implementation, or interoperability result. The header's intended Standards Track status is not adoption. The cited prototype does not export the proposed encoding and lacks multiple draft features. Actor chains are issuer-asserted history, may be incomplete, and do not prove authority; an open issue remains for admission using full history. Common scope representation, supervision and trust lists, and registries remain open. Signed chains, call digests, and replay checks do not prove record completeness or external outcome truth.",
-      "last_checked": "2026-11-02",
+      "version": "draft-thaha-scitt-agent-execution-evidence-04",
+      "status_notes": "Individual -04, dated 13 December and posted 14 December 2026, has no formal IETF standing. References identify registered Signed Statement bytes rather than payload-only digests; vectors are regenerated. Admission evidence can record status-source provenance. The preceding per-entry receipt and signed epoch/time requirements remain.",
+      "evidence": [
+        "agent identity and capability statement",
+        "assessment and supervised-status binding",
+        "method, path, query, and content call digest",
+        "per-call hash-chained execution records",
+        "egress host and replay refusal",
+        "receiver admission decision",
+        "current actor plus prior-actor audit chain",
+        "cross-operator record linkage",
+        "status-check time",
+        "offline verification bundle",
+        "tasks, refusals, approvals, and decision points",
+        "registered-statement references",
+        "admission status-source provenance"
+      ],
+      "relevance": "Proposes an evidence layer spanning admission, per-call execution and cross-operator verification. Registered-statement identity and status provenance refine the boundary between current admission authority and incomplete prior-actor history.",
+      "limitations": "Only partial verification is reported. The cited independent bundle reproduction predates -04; it does not establish this revision's conformance or full linked admission/execution interoperability. Revocation and missing evidence constrain conclusions; signed records are not complete capture or outcome truth.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "Agent Execution Evidence, revision -02, 2026-11-01",
+          "title": "Agent Execution Evidence, draft-thaha-scitt-agent-execution-evidence-04",
           "url": "https://datatracker.ietf.org/doc/draft-thaha-scitt-agent-execution-evidence/"
         }
       ]
@@ -1193,15 +1342,28 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-thaha-wimse-agent-evidence-binding-03",
-      "status_notes": "Individual Internet-Draft revision -03 was posted 2026-11-01 with no formal IETF standing and intended Informational status. Revisions -01 through -03 add status-check time, a call digest in AEE-Caller-Ref, server-side digest comparison and replay refusal, RFC 8693 actor-chain semantics, and an in-toto execution-receipt predicate that composes with the audit-record draft. Revision -03 clarifies that a shared gateway host can still admit a request to the wrong backend when the linked bundle contains only that admission.",
-      "evidence": ["credential-to-evidence-service binding", "persistent agent and policy identifiers", "optional assurance level", "admission-time evidence check", "AEE-Caller-Ref HTTP field with call digest", "server-side digest comparison and replay refusal", "current actor plus prior-actor audit chain", "status-check time", "in-toto execution-receipt predicate", "audit-record composition"],
+      "version": "draft-thaha-wimse-agent-evidence-binding-05",
+      "status_notes": "Individual -05, 13 December 2026, has no formal IETF standing. Signed requests cover every present CallerRef member; cnf identifies the key used for proof of possession at admission. Receipts distinguish cached status, serving-party checks and unknown status provenance.",
+      "evidence": [
+        "credential-to-evidence-service binding",
+        "persistent agent and policy identifiers",
+        "optional assurance level",
+        "admission-time evidence check",
+        "AEE-Caller-Ref HTTP field with call digest",
+        "server-side digest comparison and replay refusal",
+        "current actor plus prior-actor audit chain",
+        "status-check time",
+        "in-toto execution-receipt predicate",
+        "audit-record composition",
+        "per-member caller coverage",
+        "admission status provenance"
+      ],
       "relevance": "Provides a candidate bridge between credentials and the evidence service and transaction used to verify execution. The call digest, replay refusal, and audit-record composition narrow the identity-to-per-call-evidence gap.",
-      "limitations": "Individual informational proposal with no working-group adoption, IETF consensus, implementation-status section, conforming implementation, or interoperability result. It depends on Agent Execution Evidence and proposed registries. Prior actors are issuer-asserted history, may be incomplete, and are not admission authority. A shared gateway hostname can leave wrong-backend admission undetected when the linked bundle contains only that admission. Persistent agent, policy, service, transaction, and digest values permit linkability and reveal evidence topology. Credential binding does not establish evidence completeness or truth.",
-      "last_checked": "2026-11-02",
+      "limitations": "Actor history is not delegated authority. Complete implementation, consistently fresh status and cross-provider interoperability remain unestablished. References require access/disclosure controls.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "Evidence Binding for AI Agent Credentials, revision -03, 2026-11-01",
+          "title": "Evidence Binding for AI Agent Credentials, draft-thaha-wimse-agent-evidence-binding-05",
           "url": "https://datatracker.ietf.org/doc/draft-thaha-wimse-agent-evidence-binding/"
         }
       ]
@@ -1231,15 +1393,28 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-mcw-opsawg-icon-requirements-02",
-      "status_notes": "Individual Internet-Draft revision -02 was posted 2026-10-31 with no formal IETF standing or defined RFC stream and intended Informational status. It proposes multi-vendor requirements for execution trajectories, provenance, tool calls, human and multi-agent interaction, integrity, redaction, immutable audit, clock and event ordering, adaptive sampling and retention, pipeline self-health, operational metrics, control, and runtime intervention for network-management agents.",
-      "evidence": ["agent execution trajectory and reasoning provenance", "tool and API invocations", "human oversight and multi-agent delegation", "tamper-evident telemetry and immutable audit", "dynamic redaction before persistence or export", "clock synchronization and causal event ordering", "adaptive backpressure, sampling, retention, and collector self-health", "token, TTFT, TPOT, task-completion, rollback, and repair metrics", "control and runtime-intervention events"],
+      "version": "draft-mcw-opsawg-icon-requirements-05",
+      "status_notes": "Individual -05, dated 2026-12-28, has no formal IETF standing. Beyond broader autonomous/security-agent scope, it adds quality-gate and external-memory events, authorization records, input provenance/freshness, protection against destructive sampling, bounded intervention and federated supervision. Corrective actions are correlated with post-execution network/service outcomes.",
+      "evidence": [
+        "agent execution trajectory and reasoning provenance",
+        "tool and API invocations",
+        "human oversight and multi-agent delegation",
+        "tamper-evident telemetry and immutable audit",
+        "dynamic redaction before persistence or export",
+        "clock synchronization and causal event ordering",
+        "adaptive backpressure, sampling, retention, and collector self-health",
+        "token, TTFT, TPOT, task-completion, rollback, and repair metrics",
+        "control and runtime-intervention events",
+        "quality-gate and memory events",
+        "federated supervision",
+        "corrective-action outcomes"
+      ],
       "relevance": "Consolidates observability, disclosure, time-quality, retention, lineage, governance, and intervention requirements for network-management agents, making several documented gaps explicit in one architecture.",
-      "limitations": "Individual requirements draft with no formal IETF standing, working-group adoption, protocol, schema, implementation, or interoperability evidence. Requirements for comprehensive trajectories or internal reasoning can conflict with privacy, security, model-safety, and data-minimisation needs; dynamic redaction does not by itself prove safe disclosure. Cryptographic integrity cannot prove that omitted events were captured, and a globally consistent clock baseline is an operational goal rather than a guarantee.",
-      "last_checked": "2026-11-02",
+      "limitations": "Requirements and architecture, not an adopted protocol or demonstrated interoperability. Declared clocks, policy and outcome metrics do not establish trustworthy measurement, complete capture or cross-domain governance.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "Architecture and Requirements for Observability, Control and Intervention of Network Management Agents, revision -02, 2026-10-31",
+          "title": "Architecture and Requirements for Observability, Control and Intervention of Network Management Agents, draft-mcw-opsawg-icon-requirements-05",
           "url": "https://datatracker.ietf.org/doc/draft-mcw-opsawg-icon-requirements/"
         }
       ]
@@ -1250,20 +1425,34 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-sansone-axes-evidence-envelope-00",
-      "status_notes": "Individual Internet-Draft posted 2026-11-01 with no formal IETF standing or defined RFC stream and intended Informational status. It specifies canonical bytes and hash scope, a declared-stream hash chain, external anchors whose strength is verified rather than asserted, four-state verification findings, and immutable requirement profiles. Apache-2.0 reference tooling and two-sided vectors cover these mechanisms; four outside parties reproduced the canonical form and chain over the published corpus, while profile evaluation remains author-implemented.",
-      "evidence": ["canonical envelope bytes and hash scope", "declared capture boundary and explicit absence", "append-only stream hash chain", "external anchor evidence and earned strength", "passed, failed, not-evaluated, and instrument-failure findings", "immutable requirement profiles and deterministic evaluation records", "two 76-envelope reference bundles", "cross-platform reference verifier and conformance vectors"],
+      "version": "draft-sansone-axes-evidence-envelope-00; reference profile 59b8db10",
+      "status_notes": "The individual -00 draft remains unchanged with no formal IETF standing. Reference commit 59b8db10 (19 November 2026; changelog dated 20 November) adds an Ed25519 envelope-signature profile and seven Python/Go vectors. A non-normative schema covers the existing corpus.",
+      "evidence": [
+        "canonical envelope bytes and hash scope",
+        "declared capture boundary and explicit absence",
+        "append-only stream hash chain",
+        "external anchor evidence and earned strength",
+        "passed, failed, not-evaluated, and instrument-failure findings",
+        "immutable requirement profiles and deterministic evaluation records",
+        "two 76-envelope reference bundles",
+        "cross-platform reference verifier and conformance vectors",
+        "reference signature profile and vectors"
+      ],
       "relevance": "Adds an implementation-backed candidate for recomputable evidence integrity and policy evaluation while preserving the distinction between evidence, interpretation, and enforcement. Its explicit absence state and independent byte-level reproductions directly narrow the trust and audit gap.",
-      "limitations": "Individual proposal with no formal IETF standing, working-group adoption, whole-format conformance, or cross-provider deployment. The full envelope field catalogue and JSON Schema, extension and signature profiles, and exact redaction-tolerant hashing construction remain open. Independent work reproduces bytes and chains over published data, not the whole system; profile evaluation is author-implemented. A valid hash chain or anchor cannot prove capture completeness, semantic truth, or authority, and external references still need access, retention, and disclosure controls.",
-      "last_checked": "2026-11-02",
+      "limitations": "Reference progress does not revise the submitted draft or establish whole-format conformance. The corpus retains signature stubs; full normative schema and redaction remain open. Signatures do not prove capture completeness or outcomes.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "AXES: A Recomputable Evidence Envelope for Autonomous Execution, revision -00, 2026-11-01",
+          "title": "AXES Recomputable Evidence Envelope for Autonomous Execution, draft-sansone-axes-evidence-envelope-00",
           "url": "https://datatracker.ietf.org/doc/draft-sansone-axes-evidence-envelope/"
         },
         {
           "title": "AXES reference tooling and vectors",
           "url": "https://github.com/magentixai/axes"
+        },
+        {
+          "title": "AXES signature profile, commit 2026-11-19 / changelog 2026-11-20",
+          "url": "https://github.com/magentixai/axes/commit/59b8db10b97592518e384aa58d6d2906e6ac7edc"
         }
       ]
     },
@@ -1273,15 +1462,28 @@
       "domain": "task-context",
       "type": "internet-draft",
       "maturity": "draft",
-      "version": "draft-rampertab-audit-agent-authority-history-00; IronTrellis v1.0.0-rc.2.3",
-      "status_notes": "Individual Internet-Draft posted 2026-10-29 with no formal IETF standing or defined RFC stream and intended Informational status. It models an append-only signed history of grants, revocations, admissions, refusals, effects, and duties that survive replacement, with deterministic replay and optional anchoring, federation, human-key, and zero-knowledge profiles. IronTrellis v1.0.0-rc.2 implements format 2; security release rc.2.2 on 2026-11-02 makes indeterminate or history-invalid hook decisions fail closed and tightens export-view authentication. IronTrellis v1.0.0-rc.2.3 was published 2026-11-03. The history format and IronTrellis code are unchanged; the release updates MCP, zod, and development dependencies for disclosed security advisories, widens an optional zod peer range, and moves npm publication to OIDC trusted publishing.",
-      "evidence": ["owner-signed grant and revocation history", "admission and refusal decisions", "agent, session, and role replacement", "unfinished duties and handover", "captured authority at a named history head", "replayed decision and state root", "reported observations and effects", "optional external anchoring and federation", "release-candidate writer, verifier, hooks, gateway, and conformance suite"],
+      "version": "draft-rampertab-audit-agent-authority-history-00; IronTrellis v1.0.0-rc.4 (2026-12-24)",
+      "status_notes": "The individual draft remains -00 with no formal IETF standing. IronTrellis rc.4 includes rc.3.2's witness-state concurrency fix and adds hook deadlines/configuration checks for specified installations. Newer histories require coordinated readers/writers; implementation maturity remains release candidate.",
+      "evidence": [
+        "owner-signed grant and revocation history",
+        "admission and refusal decisions",
+        "agent, session, and role replacement",
+        "unfinished duties and handover",
+        "captured authority at a named history head",
+        "replayed decision and state root",
+        "reported observations and effects",
+        "optional external anchoring and federation",
+        "release-candidate writer, verifier, hooks, gateway, and conformance suite",
+        "witness-state correction",
+        "best-effort refusal diagnostics",
+        "prior-attempt dispatch uncertainty"
+      ],
       "relevance": "Provides a deployable candidate for answering what authority supported an action, which work survived agent replacement, and why a request was refused. This directly narrows retry, delegation-lineage, and authorization-audit gaps.",
-      "limitations": "Individual proposal with no formal IETF standing, working-group adoption, closed interoperable encoding, independent verifier, production-readiness claim, or external cryptographic audit. The informative JSON encoding is not a byte-level interoperability profile. The TypeScript verifier shares code with the writer; the Python checker is advisory. The reported Linux suite passed, but macOS and Windows jobs did not for rc.2 and Windows was unsupported. Anchoring finality remains dependent on selected nodes; a replayed authorization decision does not prove an external-world effect. Persistent authority histories contain commercially and personally sensitive relationships and require strict disclosure and retention controls. rc.2.3 is a dependency and release-workflow security update rather than new format or interoperability evidence; the release explicitly does not establish whether IronTrellis's earlier dependency use was affected.",
-      "last_checked": "2026-11-09",
+      "limitations": "rc.4 leaves retry/refusal ambiguity: latest-request 'nothing dispatched' can coexist with an earlier dispatched attempt. Refusal recording is best effort; even missing-record counts can be lost. Windows and host-timeout gaps remain. Limited tested installations and specification lag preclude full-conformance or complete-audit claims.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
-          "title": "Replayable Authority Histories for Auditing Automated Agents, revision -00, 2026-10-29",
+          "title": "Replayable Authority Histories for Auditing Automated Agents, draft-rampertab-audit-agent-authority-history-00",
           "url": "https://datatracker.ietf.org/doc/draft-rampertab-audit-agent-authority-history/"
         },
         {
@@ -1291,6 +1493,14 @@
         {
           "title": "IronTrellis v1.0.0-rc.2.3 dependency-security release, 2026-11-03",
           "url": "https://github.com/zerohourzulu/irontrellis/releases/tag/v1.0.0-rc.2.3"
+        },
+        {
+          "title": "IronTrellis rc.4 and limitations, 2026-12-24",
+          "url": "https://github.com/zerohourzulu/irontrellis/releases/tag/v1.0.0-rc.4"
+        },
+        {
+          "title": "Witness-state fix rc.3.2, 2026-12-16",
+          "url": "https://github.com/zerohourzulu/irontrellis/releases/tag/v1.0.0-rc.3.2"
         }
       ]
     },
@@ -1418,19 +1628,22 @@
       "domain": "inference",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v1.0.0 (2026-12-04)",
-      "status_notes": "Released inference serving system with opt-in Prometheus metrics; tagged documentation specifies first-token, end-to-end and token latency measurements and cache hit-rate semantics. v1.0.0 restricts administrative endpoints (including profiling and generation controls) to an admin key.",
+      "version": "v1.0.1 (2026-12-22); main production metrics guide",
+      "status_notes": "v1.0.1 adds external-cache lookup/load/offload/wait metrics, L2-to-L3 write latency, unified-pool KV byte usage, retraction-abort and realtime speculative-verification counts. Per-request trace level can follow tracestate; a helper process serves metrics without blocking token streams. Main documentation separately distinguishes optional multimodal 429 shedding from default 503.",
       "evidence": [
         "TTFT",
         "end-to-end request latency",
         "inter-token latency",
         "request-weighted TPOT",
         "cache hit rate",
-        "throughput"
+        "throughput",
+        "external-cache stage metrics",
+        "retraction aborts",
+        "per-request tracing"
       ],
       "relevance": "Provides an independent serving-runtime evidence source and illustrates why latency measurement boundaries and histogram weighting must be explicit across implementations.",
-      "limitations": "TTFT ends at different points for streaming versus non-streaming requests; token-weighted inter-token latency is not interchangeable with request-weighted TPOT. Metrics require configuration and do not establish cross-domain task identity or causal attribution.",
-      "last_checked": "2026-12-08",
+      "limitations": "Do not assume main-only multimodal admission changes are released. Streaming/non-streaming TTFT and request-weighted TPOT/token-weighted ITL differ. Scrape isolation and trace controls do not guarantee complete capture or cross-provider identity.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "sgl-project/sglang v1.0.0 release",
@@ -1439,6 +1652,14 @@
         {
           "title": "Tagged production metrics",
           "url": "https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/references/production_metrics.mdx"
+        },
+        {
+          "title": "SGLang v1.0.1, 2026-12-22",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1"
+        },
+        {
+          "title": "Main multimodal shedding, 2026-12-19",
+          "url": "https://github.com/sgl-project/sglang/commit/f37ce257de4ff81968e1f7d58d63f378f8a18c75"
         }
       ]
     },
@@ -1481,19 +1702,22 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v1.7.1 (2026-12-04); documented v1.0.0 metrics baseline",
-      "status_notes": "Distributed serving runtime with documented Prometheus frontend, router, KV-indexer and worker signals, including per-worker prefill/decode state and last observed TTFT. The v1.7.1 patch corrects migration metric semantics: the limit gauge reports the frontend setting, and the migration counter counts permitted retries once at start, excluding the initial request and blocked retries.",
+      "version": "v1.8.0 (2026-12-18); rolling operations guide",
+      "status_notes": "v1.8.0 graduates the sidecar for vLLM/SGLang/TRT-LLM, adds request-key NVTX correlation across frontend/backends and 45 frontend/transport/runtime OTLP metric families plus Triton/Planner metrics. CPU-prefix staging and planner retuning extend placement feedback. Operations docs distinguish traces/logs from request/forward-pass capture.",
       "evidence": [
         "frontend request latency",
         "router overhead",
         "KV-cache index events",
         "active prefill tokens and decode blocks by worker",
         "last observed TTFT and inter-token latency",
-        "migration limit and permitted-retry count"
+        "migration limit and permitted-retry count",
+        "NVTX request correlation",
+        "expanded OTLP export",
+        "CPU-prefix/planner feedback"
       ],
       "relevance": "Adds concrete evidence of routing, cache affinity and migration decisions across distributed serving workers; the migration-counter correction is especially relevant to retry lineage and interpretation.",
-      "limitations": "Documented baseline metrics and later release changes are version-specific. Separate component registries/labels and optional transfer telemetry need explicit joining; aggregate migration metrics do not prove an individual task's retry lineage or portable cross-provider state.",
-      "last_checked": "2026-12-08",
+      "limitations": "CRD/configuration migrations require version-aware deployment. Diagnostic files can lose records under queue pressure, termination or node loss; flushing is not durable history. Request keys and retry counters do not establish portable cross-provider lineage.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "ai-dynamo/dynamo v1.7.1 release",
@@ -1502,6 +1726,14 @@
         {
           "title": "Versioned Dynamo metrics documentation",
           "url": "https://docs.nvidia.com/dynamo/v1.0.0/user-guides/observability-local/metrics"
+        },
+        {
+          "title": "Dynamo v1.8.0, 2026-12-18",
+          "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0"
+        },
+        {
+          "title": "Rolling operations observability, observed 2026-12-28",
+          "url": "https://docs.nvidia.com/dynamo/kubernetes/operations/observability"
         }
       ]
     },
@@ -1549,18 +1781,20 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v0.5.9 (2026-12-02); v0.6.0rc2 pre-release (2026-12-16); rolling MP docs",
-      "status_notes": "KV-cache management layer for inference. Multiprocess documentation describes an EventBus supporting Prometheus metrics via OTel, optional OTel log forwarding and per-request timing spans. v0.5.9 switches the multiprocess default transport to gRPC, deprecates ZMQ, and carries effective chunk size through registration and integration. The v0.6.0rc2 pre-release corrects multiprocess reporting of skipped automatic prefix-cache blocks as load errors, updates NIXL concurrent-key slot handling, and adds changes to cache lookup/layout identity and pipeline-wide KV groups.",
+      "version": "stable v0.5.9; v0.6.0rc2 (2026-12-16); MP observability guide",
+      "status_notes": "Stable v0.5.9 switches multiprocess transport to gRPC and carries effective chunk size; v0.6.0rc2 corrects skipped-prefix blocks counted as load errors, NIXL concurrent-key slots, lookup/layout identity and pipeline KV groups. The MP guide distinguishes EventBus metrics/logs from opt-in tracing: pull metrics use entrypoint-specific ports; an OTLP endpoint switches metrics to push mode and removes /metrics. Lifecycle histograms default to sampling while counters cover emitted events.",
       "evidence": [
         "cache efficiency and lifecycle metrics",
         "per-request cache latency spans",
         "storage and cache events",
         "chunk sizing and lookup context",
-        "Prometheus metrics and optional OTel logs"
+        "Prometheus metrics and optional OTel logs",
+        "pull versus OTLP push",
+        "sampled lifecycle evidence"
       ],
       "relevance": "Exposes externalised cache/storage evidence as distinct from the inference engine, making state locality, retrieval delay and reuse relevant to placement and troubleshooting. Pre-release fixes highlight how cache hit/error accounting and engine identity affect observed cache outcomes.",
-      "limitations": "Rolling documentation may describe features beyond the tagged release; availability depends on mode, backend and configuration. Changing chunk size and transport can affect comparisons. Cache presence or observed transfer is not proof of portable state or cross-operator authorisation. v0.6.0rc2 is pre-release evidence, not a production-readiness claim; v0.5.9 remains the established release baseline in this entry.",
-      "last_checked": "2026-12-21",
+      "limitations": "rc2 is not a stable promotion. EventBus tail-drop, sampled histograms and mode/backend differences constrain completeness and comparison. Rolling docs are not a universal release contract; cache presence is not portable state or cross-operator authorization.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "LMCache/LMCache v0.5.9 release",
@@ -1582,19 +1816,21 @@
       "domain": "task-context",
       "type": "semantic-conventions",
       "maturity": "implementation",
-      "version": "semantic-conventions-v0.0.2 (2026-12-03); project instrumentation packages separately versioned",
-      "status_notes": "Project-defined AI tracing attribute schema and span taxonomy layered on OpenTelemetry/OTLP, with a versioned machine-readable registry and instrumentation packages. The tagged specification describes LLM, agent, tool and retrieval operations, quality feedback, and experimental export of OTel gen_ai attributes.",
+      "version": "schema v0.0.2; Python instrumentation v0.1.86; TypeScript Claude Agent SDK v0.3.14",
+      "status_notes": "Schema v0.0.2 is unchanged. Python instrumentation v0.1.86 (11 December) adds optional GenAI-only attributes and corrects model/finish-reason mapping. TypeScript Claude Agent SDK v0.3.14 (17 December) adds cache-read/creation tokens to AGENT prompt/total counts, correcting under-reporting.",
       "evidence": [
         "AI span-kind taxonomy",
         "LLM and agent spans",
         "tool and retrieval spans",
         "token counts and metadata",
         "quality feedback correlated with operations",
-        "experimental GenAI-convention export"
+        "experimental GenAI-convention export",
+        "GenAI-only export",
+        "cache-inclusive agent token counts"
       ],
       "relevance": "Adds an implemented application evidence vocabulary that can be compared with the OTel GenAI conventions; helps expose semantic translation and double-instrumentation risks.",
-      "limitations": "A project specification, not an IETF/W3C standard or universal interoperability contract. GenAI dual export is experimental; semantic mapping, capture minimisation, trace-context propagation and cross-domain disclosure remain deployment concerns.",
-      "last_checked": "2026-12-08",
+      "limitations": "Packages version independently. GenAI-only export changes downstream fields and is not universal semantic equivalence. Cache-accounting corrections affect historical comparison; content/identifiers require minimization.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "Arize-ai/openinference semantic-conventions-v0.0.2 release",
@@ -1603,6 +1839,14 @@
         {
           "title": "Tagged OpenInference specification",
           "url": "https://github.com/Arize-ai/openinference/blob/semantic-conventions-v0.0.2/spec/README.md"
+        },
+        {
+          "title": "Python instrumentation v0.1.86, 2026-12-11",
+          "url": "https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-v0.1.86"
+        },
+        {
+          "title": "Claude Agent SDK v0.3.14, 2026-12-17",
+          "url": "https://github.com/Arize-ai/openinference/releases/tag/%40arizeai/openinference-instrumentation-claude-agent-sdk%400.3.14"
         }
       ]
     },
@@ -1641,17 +1885,19 @@
       "domain": "flow-routing",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "Rolling documentation; existing 2026-09-10 note",
-      "status_notes": "Network traffic analytics, historical time series and alerting. Official documentation describes normalised nProbe input and high-resolution time-series capabilities.",
+      "version": "v7.0 (2026-09-22); retrospective coverage",
+      "status_notes": "Release 7.0 adds BGP/BMP views, prefix-change alerts, routing context in live/historical flows and ClickHouse high-resolution series. This is retrospective coverage, not a new December release.",
       "evidence": [
         "flow and traffic analytics",
         "time-series observations",
         "anomaly and threshold alerts",
-        "historical trends"
+        "historical trends",
+        "BGP/BMP-to-flow context",
+        "high-resolution series"
       ],
       "relevance": "Helps preserve and inspect network-local evidence when short-lived events would be obscured by coarse averaging.",
-      "limitations": "Resolution depends on input export and aggregation. A local anomaly does not by itself identify an AI task or establish causal delay.",
-      "last_checked": "2026-12-08",
+      "limitations": "Availability varies by edition, backend and input data. Network-local joins do not identify AI-task causes; flow/topology evidence needs restricted disclosure.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "nProbe and ntopng collection guide",
@@ -1660,6 +1906,10 @@
         {
           "title": "High-resolution time series",
           "url": "https://www.ntop.org/observability-enabling-high-resolution-timeseries-in-ntopng/"
+        },
+        {
+          "title": "ntopng 7.0, 2026-09-22",
+          "url": "https://github.com/ntop/ntopng/releases/tag/7.0"
         }
       ]
     },
@@ -1669,16 +1919,18 @@
       "domain": "flow-routing",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "Rolling official product documentation; existing 2026-09-10 note",
-      "status_notes": "Traffic classification library for protocol/application enrichment of network observations, including the nProbe integration described in the existing ntop note.",
+      "version": "v6.0 (2026-08-28); retrospective coverage",
+      "status_notes": "Release 6.0 adds USDT runtime probes and loadable dissectors, extending classification output with classifier-execution evidence. This is retrospective coverage of established functionality.",
       "evidence": [
         "protocol classification",
         "application classification",
-        "enriched flow metadata"
+        "enriched flow metadata",
+        "classifier runtime probes",
+        "loadable dissectors"
       ],
       "relevance": "Adds locally inferred application context to flow evidence without requiring raw packet disclosure across an organisational boundary.",
-      "limitations": "Classification accuracy and visibility depend on traffic and encryption; no universal AI-task identity or causal mapping. Classification and inferred application metadata can be sensitive.",
-      "last_checked": "2026-12-08",
+      "limitations": "Runtime probes do not prove classification correctness or AI-task attribution. Metadata visibility depends on protocol, encryption and collection policy.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "nDPI product documentation",
@@ -1687,6 +1939,10 @@
         {
           "title": "nProbe integration guide",
           "url": "https://www.ntop.org/guides/ntopng/flows/nprobe.html"
+        },
+        {
+          "title": "nDPI 6.0, 2026-08-28",
+          "url": "https://github.com/ntop/nDPI/releases/tag/6.0"
         }
       ]
     },
@@ -1729,18 +1985,20 @@
       "domain": "compute-network",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "v0.3.14 (2026-11-03); rolling Store observability documentation",
-      "status_notes": "Distributed cache/store and data-transfer implementation. Release v0.3.14 expands transfer-engine Prometheus metrics, RDMA diagnostics and load-aware lane selection; rolling Store docs describe master and optional client-local metrics for request outcomes, cache capacity/eviction, client health and transfer outcomes.",
+      "version": "v0.3.14; main transfer guide d213a850 (2026-12-25)",
+      "status_notes": "Stable v0.3.14 is unchanged. Pinned main Classic Transfer Engine metrics distinguish successful bytes, failures/cancellations and timeouts. Each task is counted once when an outcome is observed; later success does not revise a recorded timeout.",
       "evidence": [
         "store capacity and eviction",
         "master role and service health",
         "client operation counts, bytes and latency",
         "transfer outcomes and throughput",
-        "RDMA lifecycle diagnostics"
+        "RDMA lifecycle diagnostics",
+        "observed-task coverage",
+        "separate timeout/failure accounting"
       ],
       "relevance": "Separates cache/storage control and transfer-engine evidence from model execution, helping distinguish cache allocation, eviction and data transfer limitations.",
-      "limitations": "Rolling documentation may exceed tagged release. Client and transfer collection require configuration. Metrics and lane choices do not establish end-to-end task correlation, independent provider portability, or WAN-path attribution; cache keys and topology require minimisation.",
-      "last_checked": "2026-12-21",
+      "limitations": "Main docs are not the stable release contract. Unobserved tasks can be omitted and latency can include observation delay. Timeout does not stop in-flight work or permit buffer reuse. Transfer evidence does not prove portable state, authority or WAN-path causality.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "Mooncake v0.3.14 release, 2026-11-03",
@@ -1749,6 +2007,10 @@
         {
           "title": "Rolling Store observability documentation",
           "url": "https://github.com/kvcache-ai/Mooncake/blob/main/docs/source/getting_started/observability.md"
+        },
+        {
+          "title": "Pinned transfer metrics, 2026-12-25",
+          "url": "https://github.com/kvcache-ai/Mooncake/blob/d213a850ff480c6c8c32d00388740fb8d111f7cf/docs/source/design/transfer-engine/index.md"
         }
       ]
     },
@@ -1758,18 +2020,21 @@
       "domain": "task-context",
       "type": "implementation",
       "maturity": "implementation",
-      "version": "arize-phoenix v23.2.0 (release notes dated 2026-12-18; published 2026-12-19); rolling docs",
-      "status_notes": "Open-source AI application observability and evaluation platform using OpenTelemetry/OpenInference instrumentation. Documents per-run agent/tool/model spans, conversation session grouping, evaluators and annotations, and reusing failed runs as dataset examples for experiments. Separate client and evaluator packages are independently versioned.",
+      "version": "arize-phoenix v23.3.0 (2026-12-23); independent SDK/evals versions",
+      "status_notes": "Server v23.3.0 adds project-evaluator evaluation queries and usage/retention settings. Evals v5.1.2 (18 December) clears stale scores when every row fails re-evaluation; OTel v0.17.4 forwards batch configuration and corrects collector-endpoint handling.",
       "evidence": [
         "agent run traces",
         "LLM and tool spans",
         "session relationships",
         "evaluations and human annotations",
-        "failed-run examples and experiments"
+        "failed-run examples and experiments",
+        "evaluator-linked queries",
+        "retention settings",
+        "stale-score correction"
       ],
       "relevance": "Demonstrates a deployable link between an execution trace and evidence about outcome quality; useful when comparing application symptoms with compute or network measurements.",
-      "limitations": "Evaluation scores are model-, dataset- and rubric-dependent, not a network SLA or independent causal proof. A collector has access only to exported evidence; prompts and responses may be sensitive. Not a cross-provider exchange standard.",
-      "last_checked": "2026-12-21",
+      "limitations": "Server, client, OTel and evaluator packages version independently. Scores depend on rubric and sample, not independent truth. Retention/export settings can remove evidence; only exported observations are visible.",
+      "last_checked": "2026-12-28",
       "primary_sources": [
         {
           "title": "Phoenix official project repository",
@@ -1782,6 +2047,108 @@
         {
           "title": "Phoenix official documentation, rolling",
           "url": "https://arize.com/docs/phoenix"
+        },
+        {
+          "title": "Phoenix v23.3.0, 2026-12-23",
+          "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.3.0"
+        },
+        {
+          "title": "Phoenix evals v5.1.2, 2026-12-18",
+          "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-evals-v5.1.2"
+        },
+        {
+          "title": "Phoenix OTel v0.17.4, 2026-12-18",
+          "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-otel-v0.17.4"
+        }
+      ]
+    },
+    {
+      "id": "volcano-topology-placement",
+      "name": "Volcano topology-aware placement",
+      "domain": "compute-network",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "v1.16.1 (2026-11-26); v1.16.0 topology features (2026-10-14)",
+      "status_notes": "Retrospective coverage of a Kubernetes scheduler and reusable HyperNode topology controller. v1.16.0 separates topology discovery from scheduling, adds topology anti-affinity and preserves rejection causes for queueing hints. Kthena documents use of HyperNode topology for distributed inference serving groups and roles.",
+      "evidence": [
+        "network topology hierarchy",
+        "topology-aware placement constraints",
+        "scheduler rejection causes",
+        "queueing hints"
+      ],
+      "relevance": "Makes network/topology evidence an actionable placement input, narrowing the documented topology-to-service mapping gap for inference.",
+      "limitations": "Cluster-local placement, not measured end-to-end latency or cross-provider topology exchange. Accuracy depends on topology discovery, freshness and configuration; a scheduling decision does not prove runtime path performance.",
+      "last_checked": "2026-12-28",
+      "primary_sources": [
+        {
+          "title": "Volcano v1.16.0, 2026-10-14",
+          "url": "https://github.com/volcano-sh/volcano/releases/tag/v1.16.0"
+        },
+        {
+          "title": "Volcano v1.16.1, 2026-11-26",
+          "url": "https://github.com/volcano-sh/volcano/releases/tag/v1.16.1"
+        },
+        {
+          "title": "Tagged standalone HyperNode controller design",
+          "url": "https://github.com/volcano-sh/volcano/blob/v1.16.1/docs/design/hypernode-controller-standalone.md"
+        },
+        {
+          "title": "Kthena v1.0.0 inference topology guide, observed 2026-12-28",
+          "url": "https://github.com/volcano-sh/kthena/blob/main/docs/kthena/versioned_docs/version-v1.0.0/user-guide/network-topology.md"
+        }
+      ]
+    },
+    {
+      "id": "pipeline-state-telemetry-yang",
+      "name": "Pipeline and State Telemetry YANG Model",
+      "domain": "compute-network",
+      "type": "data-model",
+      "maturity": "draft",
+      "version": "draft-li-opsawg-pipeline-telemetry-yang-00",
+      "status_notes": "Individual draft dated 30 October 2026, posted 2 November, with no formal IETF standing. Proposes read-only pipeline-stage timing and state-transfer observations with byte-domain definitions, clock-qualified overlap and bounded snapshots. Separates transfer completion from consumer usability.",
+      "evidence": [
+        "pipeline-stage timing",
+        "state-transfer byte domains",
+        "clock quality and overlap",
+        "bounded observation snapshots",
+        "consumer usability"
+      ],
+      "relevance": "Addresses the timing, vocabulary and state-transfer gaps between distributed inference stages without treating transferred bytes as ready-to-use state.",
+      "limitations": "Schema and examples only; no production deployment, independently implemented endpoint interoperability or hardware measurement is established. Declared clocks and state do not prove their quality, completeness or cross-provider authorization.",
+      "last_checked": "2026-12-28",
+      "primary_sources": [
+        {
+          "title": "Pipeline and State Telemetry YANG draft -00, 2026-10-30",
+          "url": "https://datatracker.ietf.org/doc/draft-li-opsawg-pipeline-telemetry-yang/"
+        }
+      ]
+    },
+    {
+      "id": "langfuse-observability",
+      "name": "Langfuse OpenTelemetry export and masking",
+      "domain": "task-context",
+      "type": "implementation",
+      "maturity": "implementation",
+      "version": "Python SDK v5.3.0 (2026-12-02)",
+      "status_notes": "Retrospective coverage of released SDK behavior. Export-stage mask_otel_spans handles SDK and third-party spans after filtering and media processing; SDK-creation masking applies only to SDK-created attributes. Export masking leaves original spans used by other exporters unchanged. Trace-level sampling is separately configurable.",
+      "evidence": [
+        "AI spans and trace context",
+        "SDK attribute masking",
+        "export-stage masking for third-party spans",
+        "trace sampling",
+        "masking failure and export loss"
+      ],
+      "relevance": "Provides a deployable disclosure control and a concrete export-loss boundary, narrowing the per-recipient disclosure and retention gaps.",
+      "limitations": "Masking is per exporter, not a federated recipient policy. Hook exceptions or invalid batch returns drop a batch; invalid span patches drop that span. Processing before masking and sampling constrain confidentiality and completeness. SDK and server versions differ; exported spans do not prove complete capture or outcome truth.",
+      "last_checked": "2026-12-28",
+      "primary_sources": [
+        {
+          "title": "Langfuse Python v5.3.0, 2026-12-02",
+          "url": "https://github.com/langfuse/langfuse-python/releases/tag/v5.3.0"
+        },
+        {
+          "title": "Tagged SDK masking and sampling implementation",
+          "url": "https://github.com/langfuse/langfuse-python/blob/v5.3.0/langfuse/_client/client.py"
         }
       ]
     },
